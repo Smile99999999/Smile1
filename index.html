@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ATELIER STUDY — v1.3.0</title>
+  <title>ATELIER STUDY — v1.4.0</title>
 
   <meta name="theme-color" content="#07080d" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -191,7 +191,7 @@
       transform: rotate(-45deg) translateY(-1px);
     }
 
-    /* 커서 & 파티클 — 모든 드롭다운/모달보다 상위(z-index: 999) */
+    /* 커서 & 파티클 */
     #trailCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 990; }
 
     .magnetic-cursor {
@@ -310,10 +310,14 @@
     .ed-title em { font-style: italic; color: var(--accent); }
 
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .theme-pills { display: flex; gap: 5px; padding: 5px 7px; border-radius: 999px; border: 1px solid var(--hairline); background: var(--surface-1); flex-wrap: wrap; max-width: 440px; }
+    .theme-pills {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px;
+      border-radius: 999px; border: 1px solid var(--hairline); background: var(--surface-1);
+      flex-wrap: nowrap; white-space: nowrap; flex-shrink: 0;
+    }
     .theme-dot-btn {
       width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid rgba(128, 128, 128, 0.35);
-      cursor: none; transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: none; transition: transform 0.2s ease, border-color 0.2s ease; flex-shrink: 0;
     }
     .theme-dot-btn:hover { transform: scale(1.15); }
     .theme-dot-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.35); }
@@ -459,6 +463,10 @@
     .goal-mini-bar { height: 2.5px; width: 100%; background: var(--hairline); border-radius: 999px; overflow: hidden; }
     .goal-mini-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
 
+    .reflection-log { display: flex; flex-direction: column; gap: 7px; max-height: 150px; overflow-y: auto; }
+    .reflection-item { padding: 9px 12px; border-radius: 12px; background: rgba(var(--accent-rgb), 0.035); border: 1px solid var(--hairline); font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+    .reflection-meta { font-size: 10.5px; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 8px; }
+
     .empty-state { padding: 24px 14px; text-align: center; color: var(--text-secondary); font-size: 12.5px; border: 1px dashed var(--hairline); border-radius: 14px; line-height: 1.6; }
 
     /* 2. 플래너 */
@@ -473,7 +481,9 @@
     /* 3. 암기·노트 */
     .study-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
     .fc-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .flashcard-stage { perspective: 1200px; height: 224px; margin: 16px 0; cursor: none; }
+    .mastery-strip { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(var(--accent-rgb), 0.035); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 6px; }
+    .mastery-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-secondary); gap: 8px; }
+    .flashcard-stage { perspective: 1200px; height: 214px; margin: 14px 0; cursor: none; }
     .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
     .flashcard-stage.flipped .flashcard-inner { transform: rotateY(180deg); }
     .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(var(--accent-rgb), 0.045); border: 1px solid var(--hairline); }
@@ -491,6 +501,8 @@
     .note-meta-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 11.5px; color: var(--text-secondary); gap: 8px; flex-wrap: wrap; }
 
     /* 4. 통계 */
+    .analytics-stack { display: flex; flex-direction: column; gap: 20px; }
+    .analytics-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .analytics-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 22px; }
     .donut-wrap { display: flex; align-items: center; gap: 24px; margin-top: 10px; flex-wrap: wrap; }
     .donut-chart { width: 164px; height: 164px; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -509,6 +521,8 @@
     .swatch-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.35); }
     .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--hairline); gap: 12px; flex-wrap: wrap; }
     .setting-row:last-child { border-bottom: none; }
+    .mixer-box { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(var(--accent-rgb), 0.035); border: 1px solid var(--hairline); }
+    .mixer-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; }
     input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 
     /* 딥 포커스 오버레이 */
@@ -555,31 +569,34 @@
       .studio-rail {
         position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 200;
         flex-direction: row; align-items: center;
-        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
         border-right: none; border-top: 1px solid var(--hairline-strong);
         background: var(--panel-solid);
       }
       .rail-brand, .rail-key, .rail-sound-row, .rail-bottom { display: none; }
-      .rail-nav { flex-direction: row; margin-top: 0; width: 100%; justify-content: space-between; gap: 2px; }
-      .rail-item { flex: 1; min-width: 0; padding: 7px 4px; justify-content: center; font-size: 10.5px; border-radius: 11px; }
-      .rail-item-left { flex-direction: column; gap: 3px; }
-      .rail-item-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+      .rail-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 0; width: 100%; }
+      .rail-item { width: 100%; min-width: 0; padding: 7px 2px; justify-content: center; font-size: 10.5px; border-radius: 11px; }
+      .rail-item-left { flex-direction: column; gap: 3px; width: 100%; justify-content: center; }
+      .rail-item-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; text-align: center; }
+      .rail-item.active { background: rgba(var(--accent-rgb), 0.16); border-color: rgba(var(--accent-rgb), 0.42); color: var(--accent); }
       .rail-item.active::before { display: none; }
       .mobile-deep-btn { display: inline-flex; }
-      .studio-main { padding: calc(18px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom)); gap: 18px; }
-      .editorial-topbar { padding-bottom: 14px; gap: 12px; align-items: flex-start; }
-      .topbar-right { width: 100%; justify-content: space-between; }
-      .theme-pills { padding: 4px 6px; gap: 4px; max-width: 100%; }
-      .theme-dot-btn { width: 15px; height: 15px; }
+      .studio-main { padding: calc(18px + env(safe-area-inset-top)) 15px calc(88px + env(safe-area-inset-bottom)); gap: 16px; }
+      .editorial-topbar { padding-bottom: 14px; gap: 10px; align-items: flex-start; }
+      .topbar-right { width: 100%; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+      .theme-pills { padding: 4px 7px; gap: 5px; flex-wrap: nowrap; flex-shrink: 0; }
+      .theme-dot-btn { width: 15px; height: 15px; flex-shrink: 0; }
       .focus-bento, .study-grid, .analytics-grid, .settings-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .focus-right-stack, .analytics-stack { gap: 16px; }
       .bento-card { padding: 18px; border-radius: 20px; }
-      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .kpi-strip, .analytics-summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .kpi-tile { padding: 12px 10px; border-radius: 14px; text-align: center; }
       .kpi-tile strong { font-size: 20px; }
-      .ring-box { width: 212px; height: 212px; margin-bottom: 18px; }
-      .ring-box svg { width: 212px; height: 212px; }
-      .ring-track, .ring-progress { cx: 106; cy: 106; r: 96; }
-      .timer-time { font-size: 52px; }
+      .ring-box { width: 204px; height: 204px; margin-bottom: 18px; }
+      .ring-box svg { width: 204px; height: 204px; }
+      .ring-track, .ring-progress { cx: 102; cy: 102; r: 92; stroke-width: 3.2; }
+      .timer-time { font-size: 48px; }
+      .timer-subject-tag { font-size: 11.5px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .subject-top { flex-wrap: wrap; }
       .subject-controls { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px dashed var(--hairline); }
       .inline-form .atelier-dd { flex: 1 1 130px; }
@@ -641,7 +658,7 @@
           </svg>
           <div>
             <div class="brand-name">ATELIER</div>
-            <div class="brand-ver">STUDY · v1.3.0</div>
+            <div class="brand-ver">STUDY · v1.4.0</div>
           </div>
         </div>
 
@@ -707,13 +724,15 @@
     <main class="studio-main" id="studioMain">
       <header class="editorial-topbar">
         <div>
-          <div class="ed-kicker" id="todayDateMeta">ARCHIVE · EDITION 1.3</div>
+          <div class="ed-kicker" id="todayDateMeta">ARCHIVE · EDITION 1.4</div>
           <h1 class="ed-title">Where <em>Focus</em> Becomes Depth.</h1>
         </div>
         <div class="topbar-right">
-          <button type="button" class="pill-btn" id="ddayBtn">D-DAY 설정</button>
-          <button type="button" class="pill-btn active mobile-deep-btn" id="mobileDeepFocusBtn">딥 포커스</button>
-          <div class="theme-pills" id="quickThemePills" aria-label="빠른 테마 전환"></div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="pill-btn" id="ddayBtn">D-DAY 설정</button>
+            <button type="button" class="pill-btn active mobile-deep-btn" id="mobileDeepFocusBtn">딥 포커스</button>
+          </div>
+          <div class="theme-pills" id="quickThemePills" aria-label="대표 테마 전환"></div>
         </div>
       </header>
 
@@ -776,6 +795,18 @@
                 <button type="submit" class="btn-primary" style="padding:10px 15px;">추가</button>
               </form>
             </div>
+
+            <div class="bento-card">
+              <div class="section-head">
+                <span class="section-title">SESSION REFLECTION</span>
+                <span class="section-meta" id="reflectionCountMeta">0 LOGS</span>
+              </div>
+              <form class="inline-form" id="addReflectionForm" style="margin-bottom:12px;">
+                <input type="text" class="glass-input" id="reflectionInput" placeholder="세션 한 줄 회고 남기기..." />
+                <button type="submit" class="pill-btn active" style="padding:9px 13px;">기록</button>
+              </form>
+              <div class="reflection-log" id="reflectionLog"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -821,13 +852,14 @@
         <div class="study-grid">
           <div class="bento-card">
             <div class="section-head">
-              <span class="section-title">FLASHCARDS & DECK</span>
+              <span class="section-title">FLASHCARDS & MASTERY</span>
               <span class="section-meta" id="fcCounter">0 / 0</span>
             </div>
 
             <div class="fc-toolbar">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="pill-btn active" data-fcfilter="ALL">전체</button>
+                <button type="button" class="pill-btn" data-fcfilter="WEAK">취약 복습</button>
                 <button type="button" class="pill-btn" data-fcfilter="AGAIN">다시 보기</button>
                 <button type="button" class="pill-btn" data-fcfilter="HARD">어려움</button>
                 <button type="button" class="pill-btn" data-fcfilter="GOOD">알겠다</button>
@@ -843,6 +875,16 @@
                   <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                   <span>셔플</span>
                 </button>
+              </div>
+            </div>
+
+            <div class="mastery-strip">
+              <div class="mastery-top">
+                <span id="masteryDeckLabel">전체 숙련도 (알겠다 비율)</span>
+                <strong id="masteryPercentText" style="color:var(--accent);">0% (0/0)</strong>
+              </div>
+              <div class="progress-bar-wrap" style="margin-bottom:0; height:4px;">
+                <div class="progress-bar-fill" id="masteryBarFill"></div>
               </div>
             </div>
 
@@ -914,23 +956,31 @@
 
       <!-- 4. 리듬 통계 -->
       <section class="tab-view" id="view-analytics">
-        <div class="analytics-grid">
-          <div class="bento-card">
-            <div class="section-head"><span class="section-title">SUBJECT DISTRIBUTION</span><span class="section-meta">TODAY</span></div>
-            <div class="donut-wrap">
-              <div class="donut-chart" id="donutChart">
-                <div class="donut-hole">
-                  <span style="color:var(--text-secondary); font-size:10px;">TOTAL</span>
-                  <strong id="donutTotalText" style="font-size:15px;">0분</strong>
-                </div>
-              </div>
-              <div id="donutLegend" style="display:flex; flex-direction:column; gap:8px; font-size:13px;"></div>
-            </div>
+        <div class="analytics-stack">
+          <div class="analytics-summary-grid">
+            <div class="kpi-tile"><span>7일 주간 총합</span><strong id="weeklyTotalText">0분</strong></div>
+            <div class="kpi-tile"><span>일평균 집중</span><strong id="weeklyAvgText">0분</strong></div>
+            <div class="kpi-tile"><span>7일 최고 기록</span><strong id="weeklyBestText">0분</strong></div>
           </div>
 
-          <div class="bento-card">
-            <div class="section-head"><span class="section-title">WEEKLY FOCUS RHYTHM</span><span class="section-meta">LAST 7 DAYS</span></div>
-            <div class="week-bars" id="weekBars"></div>
+          <div class="analytics-grid">
+            <div class="bento-card">
+              <div class="section-head"><span class="section-title">SUBJECT DISTRIBUTION</span><span class="section-meta">TODAY</span></div>
+              <div class="donut-wrap">
+                <div class="donut-chart" id="donutChart">
+                  <div class="donut-hole">
+                    <span style="color:var(--text-secondary); font-size:10px;">TOTAL</span>
+                    <strong id="donutTotalText" style="font-size:15px;">0분</strong>
+                  </div>
+                </div>
+                <div id="donutLegend" style="display:flex; flex-direction:column; gap:8px; font-size:13px;"></div>
+              </div>
+            </div>
+
+            <div class="bento-card">
+              <div class="section-head"><span class="section-title">WEEKLY FOCUS RHYTHM</span><span class="section-meta">LAST 7 DAYS</span></div>
+              <div class="week-bars" id="weekBars"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -970,7 +1020,7 @@
           </div>
 
           <div class="bento-card">
-            <div class="section-head"><span class="section-title">APP, TIMER & DATA</span><span class="section-meta">FULL CONTROL</span></div>
+            <div class="section-head"><span class="section-title">APP, SOUND & DATA</span><span class="section-meta">FULL CONTROL</span></div>
 
             <div class="setting-row">
               <div><div style="font-size:14px; font-weight:500;">앱 설치 & 종료 알림</div><div style="font-size:12px; color:var(--text-secondary);" id="pwaStatusText">독립 앱 설치 및 세션 완료 알림을 관리합니다</div></div>
@@ -990,9 +1040,21 @@
               </div>
             </div>
 
-            <div class="setting-row">
-              <div><div style="font-size:14px; font-weight:500;">사운드 마스터 볼륨</div><div style="font-size:12px; color:var(--text-secondary);">공간음·빗소리·알림벨 음량 조절</div></div>
-              <input type="range" id="volumeRange" min="0" max="100" value="50" style="width:130px;" />
+            <div class="setting-row" style="flex-direction:column; align-items:stretch;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div><div style="font-size:14px; font-weight:500;">사운드 마스터 & 개별 믹서</div><div style="font-size:12px; color:var(--text-secondary);">전체 볼륨과 공간음·빗소리 개별 밸런스</div></div>
+                <input type="range" id="volumeRange" min="0" max="100" value="50" style="width:130px;" />
+              </div>
+              <div class="mixer-box">
+                <div class="mixer-line">
+                  <span style="color:var(--text-secondary);">공간음 볼륨 (<strong id="ambientVolLabel" style="color:var(--text-primary);">70%</strong>)</span>
+                  <input type="range" id="ambientVolRange" min="0" max="100" value="70" style="width:130px;" />
+                </div>
+                <div class="mixer-line">
+                  <span style="color:var(--text-secondary);">빗소리 볼륨 (<strong id="rainVolLabel" style="color:var(--text-primary);">70%</strong>)</span>
+                  <input type="range" id="rainVolRange" min="0" max="100" value="70" style="width:130px;" />
+                </div>
+              </div>
             </div>
 
             <div class="setting-row">
@@ -1048,15 +1110,15 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'atelier_study_v13_data';
+    const STORAGE_KEY = 'atelier_study_v14_data';
 
     const THEMES = [
-      { id: 'silk', name: '미드나잇 실크', desc: '코발트·바이올렛', bg: '#07080d', m1: '#3b4cca', acc: '#d8c3ff' },
-      { id: 'rose', name: '로즈 쿼츠', desc: '노을·살구빛 잔광', bg: '#0e0609', m1: '#be185d', acc: '#ffd3b6' },
-      { id: 'jade', name: '에메랄드 포레스트', desc: '심해·민트 파동', bg: '#040c0a', m1: '#0f766e', acc: '#99f6e4' },
-      { id: 'amber', name: '앰버 라이브러리', desc: '서재의 호박빛 조명', bg: '#0f0a06', m1: '#d97706', acc: '#fde68a' },
-      { id: 'noir', name: '모노크롬 누아르', desc: '극한의 무채색 집중', bg: '#030304', m1: '#3f3f46', acc: '#e4e4e7' },
-      { id: 'snow', name: '노르딕 스노우', desc: '주간 라이트 글래스', bg: '#f3f4f7', m1: '#c7d2fe', acc: '#312e81' },
+      { id: 'silk', name: '미드나잇 실크', desc: '코발트·바이올렛', bg: '#07080d', m1: '#3b4cca', acc: '#d8c3ff', quick: true },
+      { id: 'rose', name: '로즈 쿼츠', desc: '노을·살구빛 잔광', bg: '#0e0609', m1: '#be185d', acc: '#ffd3b6', quick: true },
+      { id: 'jade', name: '에메랄드 포레스트', desc: '심해·민트 파동', bg: '#040c0a', m1: '#0f766e', acc: '#99f6e4', quick: true },
+      { id: 'amber', name: '앰버 라이브러리', desc: '서재의 호박빛 조명', bg: '#0f0a06', m1: '#d97706', acc: '#fde68a', quick: true },
+      { id: 'noir', name: '모노크롬 누아르', desc: '극한의 무채색 집중', bg: '#030304', m1: '#3f3f46', acc: '#e4e4e7', quick: true },
+      { id: 'snow', name: '노르딕 스노우', desc: '주간 라이트 글래스', bg: '#f3f4f7', m1: '#c7d2fe', acc: '#312e81', quick: true },
       { id: 'abyss', name: '딥 어비스', desc: '심해 코발트·시안', bg: '#030812', m1: '#0369a1', acc: '#7dd3fc' },
       { id: 'matcha', name: '교토 말차', desc: '차분한 그린·라임', bg: '#060b07', m1: '#3f6212', acc: '#bef264' },
       { id: 'velvet', name: '로얄 벨벳', desc: '딥 퍼플·라일락', bg: '#0a0412', m1: '#6b21a8', acc: '#e9d5ff' },
@@ -1077,13 +1139,15 @@
       const pillsWrap = document.getElementById('quickThemePills');
       const gallery = document.getElementById('themeGallery');
       THEMES.forEach((t, idx) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = `theme-dot-btn ${idx === 0 ? 'active' : ''}`;
-        dot.dataset.themePick = t.id;
-        dot.style.background = t.m1;
-        dot.title = t.name;
-        pillsWrap.appendChild(dot);
+        if (t.quick) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = `theme-dot-btn ${idx === 0 ? 'active' : ''}`;
+          dot.dataset.themePick = t.id;
+          dot.style.background = t.m1;
+          dot.title = t.name;
+          pillsWrap.appendChild(dot);
+        }
 
         const card = document.createElement('button');
         card.type = 'button';
@@ -1220,7 +1284,7 @@
       const manifest = { name: 'ATELIER STUDY', short_name: 'ATELIER', start_url: location.href.split('#')[0], display: 'standalone', background_color: '#07080d', theme_color: '#07080d', icons: [{ src: png, sizes: '512x512', type: 'image/png' }] };
       document.getElementById('pwaManifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const sw = `const C='atelier-v130';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(k=>k.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(k=>k.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
+        const sw = `const C='atelier-v140';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(k=>k.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(k=>k.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
         navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
       }
     })();
@@ -1247,10 +1311,11 @@
       const today = getDateKey(0);
       return {
         lastActiveDate: today, theme: 'silk', customAccent: '', auroraOpacity: 50, glassBlur: 28,
-        masterVolume: 50, trailEnabled: !isTouchDevice, reducedMotion: !!systemPrefersReduced,
+        masterVolume: 50, ambientVolume: 70, rainVolume: 70,
+        trailEnabled: !isTouchDevice, reducedMotion: !!systemPrefersReduced,
         pomoConfig: { focus: 25, short: 5, long: 15 },
         subjects: [], activeSubjectId: '', sessions: 0, dday: { title: '', date: '' },
-        todos: [], flashcards: [],
+        reflections: [], todos: [], flashcards: [],
         notes: [{ id: 'n_init', title: '기본 노트', content: '', updatedAt: '' }],
         activeNoteId: 'n_init',
         history: { [today]: { seconds: 0, sessions: 0 } }
@@ -1263,18 +1328,23 @@
       return {
         ...base,
         subjects: [
-          { id: 's1', name: '수학', color: '#8ab4ff', seconds: 3600, goalMin: 120 },
-          { id: 's2', name: '영어', color: '#d8c3ff', seconds: 2400, goalMin: 90 },
-          { id: 's3', name: '과학', color: '#99f6e4', seconds: 1800, goalMin: 60 }
+          { id: 's1', name: '수학', color: '#8ab4ff', seconds: 3600, goalMin: 120, sessions: 2 },
+          { id: 's2', name: '영어', color: '#d8c3ff', seconds: 2400, goalMin: 90, sessions: 1 },
+          { id: 's3', name: '과학', color: '#99f6e4', seconds: 1800, goalMin: 60, sessions: 0 }
         ],
         activeSubjectId: 's1', sessions: 3, dday: { title: '기말고사', date: getDateKey(16) },
+        reflections: [
+          { id: 'r1', subject: '수학', note: '정적분 치환 구간 계산 실수 줄이기 완료.', time: '오늘' },
+          { id: 'r2', subject: '영어', note: '지문 빈칸 근거 문장 표시 습관 유지.', time: '오늘' }
+        ],
         todos: [
           { id: 't1', subject: '수학', priority: '높음', text: '정적분 활용 기출 10문제 풀이', done: false },
           { id: 't2', subject: '영어', priority: '보통', text: '핵심 어휘 40개 복습', done: true }
         ],
         flashcards: [
           { id: 'f1', deck: '영어', front: 'Serendipity', back: '뜻밖의 행운, 우연한 발견', status: 'AGAIN' },
-          { id: 'f2', deck: '수학', front: 'd/dx ln(x)', back: '1 / x (x > 0)', status: 'GOOD' }
+          { id: 'f2', deck: '수학', front: 'd/dx ln(x)', back: '1 / x (x > 0)', status: 'GOOD' },
+          { id: 'f3', deck: '수학', front: '∫ sin(x) dx', back: '-cos(x) + C', status: 'HARD' }
         ],
         notes: [
           { id: 'n1', title: '오늘 요약', content: '집중 구간에서는 타임스탬프 기준으로 페이스 유지.', updatedAt: d0 },
@@ -1292,12 +1362,14 @@
       m.pomoConfig = { ...clean.pomoConfig, ...(raw?.pomoConfig || {}) };
       m.dday = { ...clean.dday, ...(raw?.dday || {}) };
       m.history = { ...(raw?.history || {}) };
+      m.subjects = Array.isArray(m.subjects) ? m.subjects.map((s) => ({ sessions: 0, ...s })) : [];
+      m.reflections = Array.isArray(m.reflections) ? m.reflections : [];
       if (!Array.isArray(m.notes) || !m.notes.length) m.notes = clean.notes;
       if (!m.notes.some((n) => n.id === m.activeNoteId)) m.activeNoteId = m.notes[0].id;
       return m;
     }
 
-    let state = normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('atelier_study_v12_data') || localStorage.getItem('atelier_study_v11_data') || localStorage.getItem('atelier_study_v10_data') || localStorage.getItem('atelier_study_v6_data')));
+    let state = normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('atelier_study_v13_data') || localStorage.getItem('atelier_study_v12_data') || localStorage.getItem('atelier_study_v11_data') || localStorage.getItem('atelier_study_v10_data') || localStorage.getItem('atelier_study_v6_data')));
     function syncHistoryToday() {
       const today = getDateKey(0);
       state.history[today] = { seconds: state.subjects.reduce((a, s) => a + (s.seconds || 0), 0), sessions: state.sessions || 0 };
@@ -1306,7 +1378,7 @@
       const today = getDateKey(0);
       if (state.lastActiveDate && state.lastActiveDate !== today) {
         state.history[state.lastActiveDate] = { seconds: state.subjects.reduce((a, s) => a + (s.seconds || 0), 0), sessions: state.sessions || 0 };
-        state.subjects.forEach((s) => { s.seconds = 0; });
+        state.subjects.forEach((s) => { s.seconds = 0; s.sessions = 0; });
         state.sessions = 0; state.lastActiveDate = today; syncHistoryToday(); saveState();
       } else { state.lastActiveDate = today; syncHistoryToday(); }
     }
@@ -1314,7 +1386,7 @@
     checkRolloverDate();
 
     const now = new Date();
-    document.getElementById('todayDateMeta').textContent = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')} · EDITION 1.3`;
+    document.getElementById('todayDateMeta').textContent = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')} · EDITION 1.4`;
 
     /* 탭 전환 + 스크롤 초기화 */
     function switchTabByName(name) {
@@ -1359,6 +1431,10 @@
       document.getElementById('auroraRange').value = state.auroraOpacity ?? 50;
       document.getElementById('blurRange').value = state.glassBlur ?? 28;
       document.getElementById('volumeRange').value = state.masterVolume ?? 50;
+      document.getElementById('ambientVolRange').value = state.ambientVolume ?? 70;
+      document.getElementById('rainVolRange').value = state.rainVolume ?? 70;
+      document.getElementById('ambientVolLabel').textContent = `${state.ambientVolume ?? 70}%`;
+      document.getElementById('rainVolLabel').textContent = `${state.rainVolume ?? 70}%`;
       document.body.classList.toggle('reduced-motion', !!state.reducedMotion);
       const mBtn = document.getElementById('toggleMotionBtn');
       mBtn.textContent = state.reducedMotion ? 'ON' : 'OFF';
@@ -1377,9 +1453,11 @@
     document.getElementById('auroraRange').addEventListener('input', (e) => { state.auroraOpacity = Number(e.target.value); saveState(); applyVisualSettings(); });
     document.getElementById('blurRange').addEventListener('input', (e) => { state.glassBlur = Number(e.target.value); saveState(); applyVisualSettings(); });
     document.getElementById('volumeRange').addEventListener('input', (e) => { state.masterVolume = Number(e.target.value); saveState(); updateSoundGains(); });
+    document.getElementById('ambientVolRange').addEventListener('input', (e) => { state.ambientVolume = Number(e.target.value); document.getElementById('ambientVolLabel').textContent = `${state.ambientVolume}%`; saveState(); updateSoundGains(); });
+    document.getElementById('rainVolRange').addEventListener('input', (e) => { state.rainVolume = Number(e.target.value); document.getElementById('rainVolLabel').textContent = `${state.rainVolume}%`; saveState(); updateSoundGains(); });
     document.getElementById('toggleMotionBtn').onclick = () => { state.reducedMotion = !state.reducedMotion; saveState(); applyVisualSettings(); };
 
-    /* 커서 & 파티클 (터치 기기에서는 파티클 루프 스킵) */
+    /* 커서 & 파티클 */
     const canvas = document.getElementById('trailCanvas'), ctx = canvas.getContext('2d');
     const cursor = document.getElementById('cursor'), aura = document.getElementById('cursorAura');
     let particles = [];
@@ -1421,7 +1499,7 @@
       animateParticles();
     }
 
-    /* 타이머 */
+    /* 타이머 & 세션 회고 */
     let currentPomoType = 'focus', pomoTotal = state.pomoConfig.focus * 60, remainingSec = pomoTotal;
     let targetEndAt = null, lastAccumAt = null, timerInterval = null;
     const timerCard = document.getElementById('timerCard');
@@ -1439,9 +1517,10 @@
       const str = formatMMSS(remainingSec);
       document.getElementById('timerDisplay').textContent = str;
       document.getElementById('deepTimeDisplay').textContent = str;
-      document.title = timerInterval ? `(${str}) ATELIER STUDY` : 'ATELIER STUDY — v1.3.0';
+      document.title = timerInterval ? `(${str}) ATELIER STUDY` : 'ATELIER STUDY — v1.4.0';
       const ratio = pomoTotal > 0 ? Math.max(0, Math.min(1, remainingSec / pomoTotal)) : 0;
-      const circ = window.innerWidth <= 960 ? 2 * Math.PI * 96 : 741;
+      const isMob = window.innerWidth <= 960;
+      const circ = isMob ? 2 * Math.PI * 92 : 741;
       document.getElementById('ringProgress').style.strokeDasharray = circ;
       document.getElementById('ringProgress').style.strokeDashoffset = circ - ratio * circ;
       const activeSub = state.subjects.find((s) => s.id === state.activeSubjectId);
@@ -1465,6 +1544,65 @@
       });
     }
 
+    function recordReflection(noteText, subjectName = '') {
+      const cleanNote = (noteText || '').trim();
+      if (!cleanNote) return;
+      const subName = subjectName || state.subjects.find((s) => s.id === state.activeSubjectId)?.name || '일반';
+      const tNow = new Date();
+      const stamp = `${String(tNow.getHours()).padStart(2, '0')}:${String(tNow.getMinutes()).padStart(2, '0')}`;
+      state.reflections.unshift({ id: 'r' + Date.now(), subject: subName, note: cleanNote, time: stamp });
+      if (state.reflections.length > 30) state.reflections.length = 30;
+      saveState();
+      renderReflections();
+    }
+
+    function renderReflections() {
+      const box = document.getElementById('reflectionLog');
+      document.getElementById('reflectionCountMeta').textContent = `${state.reflections.length} LOGS`;
+      box.innerHTML = '';
+      if (!state.reflections.length) {
+        box.innerHTML = `<div class="empty-state" style="padding:14px;">아직 남긴 세션 회고가 없습니다.<br>집중을 마친 뒤 배운 점이나 집중도를 짧게 남겨보세요.</div>`;
+        return;
+      }
+      state.reflections.forEach((r) => {
+        const div = document.createElement('div');
+        div.className = 'reflection-item';
+        div.innerHTML = `<div class="reflection-meta"><strong style="color:var(--accent);">${r.subject}</strong><span>${r.time}</span></div><div style="word-break:break-word;">${r.note}</div>`;
+        box.appendChild(div);
+      });
+    }
+
+    document.getElementById('addReflectionForm').onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('reflectionInput');
+      if (!inp.value.trim()) return;
+      recordReflection(inp.value);
+      inp.value = '';
+      showToast('세션 회고가 저장되었습니다.');
+    };
+
+    async function handleFocusSessionCompleted() {
+      state.sessions = (state.sessions || 0) + 1;
+      const activeSub = state.subjects.find((s) => s.id === state.activeSubjectId);
+      if (activeSub) activeSub.sessions = (activeSub.sessions || 0) + 1;
+      saveState();
+      renderSubjects();
+      showToast('집중 세션을 완료했습니다.');
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification('ATELIER STUDY', { body: '집중 세션이 끝났습니다.' }); } catch {}
+      }
+      const res = await openAtelierModal({
+        title: '세션 한 줄 회고',
+        desc: `${activeSub ? activeSub.name + ' · ' : ''}방금 끝난 집중 세션의 한 줄 메모를 남겨보세요.`,
+        fields: [{ type: 'text', placeholder: '예: 문제 풀이 속도 페이스 좋았음, 헷갈린 개념 정리 필요' }],
+        confirmText: '저장'
+      });
+      if (res && res[0]?.trim()) {
+        recordReflection(res[0].trim(), activeSub?.name || '일반');
+        showToast('한 줄 회고가 기록되었습니다.');
+      }
+    }
+
     function tickTimestampTimer() {
       if (!targetEndAt) return;
       const nowMs = Date.now();
@@ -1479,13 +1617,12 @@
       const left = Math.max(0, Math.ceil((targetEndAt - nowMs) / 1000));
       remainingSec = left; updateTimerUI();
       if (left <= 0) {
+        const wasFocus = currentPomoType === 'focus';
         clearInterval(timerInterval); timerInterval = null; targetEndAt = null; lastAccumAt = null; remainingSec = pomoTotal;
-        if (currentPomoType === 'focus') {
-          state.sessions = (state.sessions || 0) + 1; saveState(); renderSubjects();
-          showToast('집중 세션을 완료했습니다.');
-          if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('ATELIER STUDY', { body: '집중 세션이 끝났습니다.' }); } catch {} }
-        } else showToast('휴식 시간이 끝났습니다.');
-        playChime(); updateTimerUI();
+        updateTimerUI();
+        playChime();
+        if (wasFocus) handleFocusSessionCompleted();
+        else showToast('휴식 시간이 끝났습니다.');
       }
     }
 
@@ -1550,7 +1687,10 @@
             <div class="subject-top">
               <div class="sub-left">
                 <span class="sub-dot" style="background:${sub.color}; box-shadow:0 0 8px ${sub.color};"></span>
-                <div style="min-width:0;"><strong style="font-size:13.5px;">${sub.name}</strong>${goalSec > 0 ? `<span style="font-size:11px; color:var(--text-secondary); margin-left:6px;">목표 ${sub.goalMin}m (${pct}%)</span>` : ''}</div>
+                <div style="min-width:0;">
+                  <strong style="font-size:13.5px;">${sub.name}</strong>
+                  <span style="font-size:11px; color:var(--text-secondary); margin-left:6px;">${sub.sessions || 0}세션${goalSec > 0 ? ` · 목표 ${sub.goalMin}m (${pct}%)` : ''}</span>
+                </div>
               </div>
               <div class="subject-controls">
                 <span class="sub-time">${formatHHMMSS(sub.seconds || 0)}</span>
@@ -1585,7 +1725,7 @@
       const name = document.getElementById('subNameInput').value.trim();
       const goalMin = Math.max(0, Number(document.getElementById('subGoalInput').value) || 0);
       if (!name) return;
-      const sub = { id: 's' + Date.now(), name, color: newSubColor, seconds: 0, goalMin };
+      const sub = { id: 's' + Date.now(), name, color: newSubColor, seconds: 0, goalMin, sessions: 0 };
       state.subjects.push(sub); if (!state.activeSubjectId) state.activeSubjectId = sub.id;
       saveState(); e.target.reset(); updateTimerUI(); renderSubjects(); showToast(`'${name}' 과목이 추가되었습니다.`);
     };
@@ -1634,7 +1774,7 @@
       b.classList.add('active'); todoFilter = b.dataset.todofilter; renderTodos();
     }));
 
-    /* 플래시카드 & 노트 */
+    /* 플래시카드 숙련도 & 집중 복습 & 노트 */
     let fcIndex = 0, fcFilter = 'ALL', fcDeck = '';
     const stage = document.getElementById('flashcardStage');
     stage.onclick = () => stage.classList.toggle('flipped');
@@ -1648,20 +1788,39 @@
       });
     };
 
+    function getDeckScopedCards() {
+      return state.flashcards.filter((c) => !fcDeck || c.deck === fcDeck);
+    }
+
     function getFilteredCards() {
-      return state.flashcards.filter((c) => (!fcDeck || c.deck === fcDeck) && (fcFilter === 'ALL' || (c.status || 'AGAIN') === fcFilter));
+      return getDeckScopedCards().filter((c) => {
+        const st = c.status || 'AGAIN';
+        if (fcFilter === 'WEAK') return st === 'AGAIN' || st === 'HARD';
+        if (fcFilter === 'ALL') return true;
+        return st === fcFilter;
+      });
+    }
+
+    function renderMasteryBar() {
+      const deckCards = getDeckScopedCards();
+      const goodCount = deckCards.filter((c) => c.status === 'GOOD').length;
+      const pct = deckCards.length ? Math.round((goodCount / deckCards.length) * 100) : 0;
+      document.getElementById('masteryDeckLabel').textContent = `${fcDeck ? fcDeck + ' 덱' : '전체'} 숙련도 (알겠다 비율)`;
+      document.getElementById('masteryPercentText').textContent = `${pct}% (${goodCount}/${deckCards.length})`;
+      document.getElementById('masteryBarFill').style.width = `${pct}%`;
     }
 
     function renderFlashcards() {
       const decks = [...new Set(state.flashcards.map((c) => c.deck).filter(Boolean))];
       if (fcDeck && !decks.includes(fcDeck)) { fcDeck = ''; document.getElementById('fcDeckLabel').textContent = '모든 덱'; }
+      renderMasteryBar();
       const cards = getFilteredCards(); stage.classList.remove('flipped');
       if (!cards.length) {
         document.getElementById('fcCounter').textContent = '0 / 0';
         document.getElementById('fcDeckTag').textContent = fcDeck || 'EMPTY';
         document.getElementById('fcStatusTag').textContent = 'NONE';
-        document.getElementById('fcFront').textContent = '표시할 암기 카드가 없습니다';
-        document.getElementById('fcBack').textContent = '아래에서 새 카드를 추가해 보세요';
+        document.getElementById('fcFront').textContent = fcFilter === 'WEAK' ? '복습할 취약 카드가 없습니다' : '표시할 암기 카드가 없습니다';
+        document.getElementById('fcBack').textContent = '아래에서 새 카드를 추가하거나 필터를 바꿔보세요';
         document.querySelectorAll('[data-rating]').forEach((b) => b.classList.remove('active')); return;
       }
       if (fcIndex >= cards.length) fcIndex = 0; if (fcIndex < 0) fcIndex = cards.length - 1;
@@ -1758,6 +1917,13 @@
       const bars = document.getElementById('weekBars'); bars.innerHTML = '';
       const keys = [-6, -5, -4, -3, -2, -1, 0].map((o) => getDateKey(o));
       const minsArr = keys.map((k) => Math.round(((state.history[k]?.seconds) || 0) / 60));
+      const weekSum = minsArr.reduce((a, b) => a + b, 0);
+      const weekAvg = Math.round(weekSum / 7);
+      const weekBest = Math.max(...minsArr, 0);
+      document.getElementById('weeklyTotalText').textContent = `${weekSum}분`;
+      document.getElementById('weeklyAvgText').textContent = `${weekAvg}분`;
+      document.getElementById('weeklyBestText').textContent = `${weekBest}분`;
+
       const maxVal = Math.max(...minsArr, 60);
       keys.forEach((k, idx) => {
         const m = minsArr[idx], h = Math.max(5, Math.round((m / maxVal) * 100));
@@ -1797,7 +1963,7 @@
     };
     document.getElementById('resetTodayBtn').onclick = async () => {
       if (!await openAtelierModal({ title: '오늘 시간 초기화', desc: '오늘 순공시간과 세션을 0으로 비울까요?', confirmText: '초기화' })) return;
-      state.subjects.forEach((s) => { s.seconds = 0; }); state.sessions = 0; saveState(); initAll(); showToast('오늘 순공시간이 초기화되었습니다.');
+      state.subjects.forEach((s) => { s.seconds = 0; s.sessions = 0; }); state.sessions = 0; saveState(); initAll(); showToast('오늘 순공시간이 초기화되었습니다.');
     };
     document.getElementById('resetAllBtn').onclick = async () => {
       if (!await openAtelierModal({ title: '완전 초기화', desc: '모든 데이터를 백지로 되돌릴까요?', confirmText: '완전 초기화' })) return;
@@ -1805,19 +1971,22 @@
       state = getCleanState(); saveState(); initAll(); showToast('완전 초기화되었습니다.');
     };
 
-    /* 사운드 & 딥 포커스 & 단축키 */
+    /* 사운드 개별 믹서 & 딥 포커스 & 단축키 */
     let audioCtx, ambientNodes = [], ambientGain = null, ambientOn = false, rainNode = null, rainGain = null, rainOn = false;
+    function getEffectiveGain(baseLevel, channelPct) {
+      const master = (state.masterVolume ?? 50) / 100;
+      const ch = (channelPct ?? 70) / 100;
+      return baseLevel * master * ch;
+    }
     function updateSoundGains() {
-      const v = (state.masterVolume ?? 50) / 100;
-      if (ambientGain && audioCtx) ambientGain.gain.setTargetAtTime(0.05 * v, audioCtx.currentTime, 0.05);
-      if (rainGain && audioCtx) rainGain.gain.setTargetAtTime(0.09 * v, audioCtx.currentTime, 0.05);
+      if (ambientGain && audioCtx) ambientGain.gain.setTargetAtTime(getEffectiveGain(0.08, state.ambientVolume ?? 70), audioCtx.currentTime, 0.05);
+      if (rainGain && audioCtx) rainGain.gain.setTargetAtTime(getEffectiveGain(0.14, state.rainVolume ?? 70), audioCtx.currentTime, 0.05);
     }
     function toggleAmbient() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const v = (state.masterVolume ?? 50) / 100;
       if (ambientOn) { ambientNodes.forEach((n) => n.stop()); ambientNodes = []; ambientOn = false; }
       else {
-        ambientGain = audioCtx.createGain(); ambientGain.gain.value = 0.05 * v; ambientGain.connect(audioCtx.destination);
+        ambientGain = audioCtx.createGain(); ambientGain.gain.value = getEffectiveGain(0.08, state.ambientVolume ?? 70); ambientGain.connect(audioCtx.destination);
         [146.83, 220, 261.63, 329.63].forEach((f) => { const o = audioCtx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(ambientGain); o.start(); ambientNodes.push(o); });
         ambientOn = true;
       }
@@ -1825,14 +1994,13 @@
     }
     function toggleRain() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const v = (state.masterVolume ?? 50) / 100;
       if (rainOn) { rainNode.stop(); rainNode = null; rainOn = false; }
       else {
         const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate), d = buf.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
         const n = audioCtx.createBufferSource(); n.buffer = buf; n.loop = true;
         const flt = audioCtx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 650;
-        rainGain = audioCtx.createGain(); rainGain.gain.value = 0.09 * v;
+        rainGain = audioCtx.createGain(); rainGain.gain.value = getEffectiveGain(0.14, state.rainVolume ?? 70);
         n.connect(flt); flt.connect(rainGain); rainGain.connect(audioCtx.destination); n.start();
         rainNode = n; rainOn = true;
       }
@@ -1875,7 +2043,7 @@
     function initAll() {
       applyVisualSettings(); syncTrailBtn(); syncPomoModeButtons(); syncSoundButtons();
       pomoTotal = state.pomoConfig[currentPomoType] * 60; remainingSec = pomoTotal;
-      updateTimerUI(); renderSubjects(); renderDday(); renderTodos(); renderFlashcards(); renderNotes(); renderAnalytics();
+      updateTimerUI(); renderSubjects(); renderReflections(); renderDday(); renderTodos(); renderFlashcards(); renderNotes(); renderAnalytics();
     }
     initAll();
   </script>
