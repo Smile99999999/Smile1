@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ATELIER STUDY — v1.4.0</title>
+  <title>ATELIER STUDY — v1.5.0</title>
 
   <meta name="theme-color" content="#07080d" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -22,6 +22,7 @@
 
   <style>
     :root {
+      color-scheme: dark;
       --bg: #07080d;
       --mesh-1: #3b4cca;
       --mesh-2: #7c3aed;
@@ -41,9 +42,11 @@
       --danger: #ff8a8a;
       --aurora-opacity: 0.5;
       --glass-blur: 28px;
+      --scroll-thumb: rgba(216, 195, 255, 0.24);
+      --scroll-thumb-hover: rgba(216, 195, 255, 0.44);
     }
 
-    /* 기존 6종 */
+    /* 다크 테마군 */
     [data-theme="rose"] {
       --bg: #0e0609; --mesh-1: #be185d; --mesh-2: #ea580c; --mesh-3: #701a75;
       --accent: #ffd3b6; --accent-rgb: 255, 211, 182; --panel-solid: rgba(22, 10, 15, 0.95);
@@ -60,16 +63,6 @@
       --bg: #030304; --mesh-1: #27272a; --mesh-2: #3f3f46; --mesh-3: #18181b;
       --accent: #e4e4e7; --accent-rgb: 228, 228, 231; --panel-solid: rgba(14, 14, 17, 0.96);
     }
-    [data-theme="snow"] {
-      --bg: #f3f4f7; --mesh-1: #c7d2fe; --mesh-2: #fbcfe8; --mesh-3: #bae6fd;
-      --accent: #312e81; --accent-rgb: 49, 46, 129; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
-      --hairline: rgba(15, 23, 42, 0.085); --hairline-strong: rgba(255, 255, 255, 0.96);
-      --text-primary: #111827; --text-secondary: rgba(17, 24, 39, 0.62); --text-muted: rgba(17, 24, 39, 0.42);
-      --panel-solid: rgba(255, 255, 255, 0.96); --hole-bg: #eceef4; --danger: #dc2626;
-    }
-
-    /* 추가 14종 테마 */
     [data-theme="abyss"] {
       --bg: #030812; --mesh-1: #0369a1; --mesh-2: #1d4ed8; --mesh-3: #0e7490;
       --accent: #7dd3fc; --accent-rgb: 125, 211, 252; --panel-solid: rgba(7, 16, 30, 0.95); --hole-bg: #061122;
@@ -82,37 +75,13 @@
       --bg: #0a0412; --mesh-1: #6b21a8; --mesh-2: #9d174d; --mesh-3: #4c1d95;
       --accent: #e9d5ff; --accent-rgb: 233, 213, 255; --panel-solid: rgba(18, 9, 28, 0.95); --hole-bg: #11081c;
     }
-    [data-theme="sakura"] {
-      --bg: #fdf4f7; --mesh-1: #fbcfe8; --mesh-2: #fed7aa; --mesh-3: #e9d5ff;
-      --accent: #9d174d; --accent-rgb: 157, 23, 77; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
-      --hairline: rgba(131, 24, 67, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
-      --text-primary: #27121b; --text-secondary: rgba(39, 18, 27, 0.64); --text-muted: rgba(39, 18, 27, 0.44);
-      --panel-solid: rgba(255, 250, 252, 0.96); --hole-bg: #f8eaf0; --danger: #be123c;
-    }
     [data-theme="espresso"] {
       --bg: #0c0806; --mesh-1: #5c3a21; --mesh-2: #854d0e; --mesh-3: #3f2818;
       --accent: #edd5b8; --accent-rgb: 237, 213, 184; --panel-solid: rgba(20, 14, 10, 0.95); --hole-bg: #130d09;
     }
-    [data-theme="glacier"] {
-      --bg: #f1f8fb; --mesh-1: #bae6fd; --mesh-2: #a5f3fc; --mesh-3: #c7d2fe;
-      --accent: #075985; --accent-rgb: 7, 89, 133; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
-      --hairline: rgba(12, 74, 110, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
-      --text-primary: #0f2430; --text-secondary: rgba(15, 36, 48, 0.64); --text-muted: rgba(15, 36, 48, 0.44);
-      --panel-solid: rgba(250, 253, 255, 0.96); --hole-bg: #e4f1f7; --danger: #dc2626;
-    }
     [data-theme="terracotta"] {
       --bg: #100705; --mesh-1: #c2410c; --mesh-2: #b91c1c; --mesh-3: #9a3412;
       --accent: #fdba74; --accent-rgb: 253, 186, 116; --panel-solid: rgba(24, 12, 9, 0.95); --hole-bg: #180b08;
-    }
-    [data-theme="lavender"] {
-      --bg: #f6f4fb; --mesh-1: #ddd6fe; --mesh-2: #fbcfe8; --mesh-3: #c7d2fe;
-      --accent: #5b21b6; --accent-rgb: 91, 33, 182; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
-      --hairline: rgba(76, 29, 149, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
-      --text-primary: #1e1530; --text-secondary: rgba(30, 21, 48, 0.64); --text-muted: rgba(30, 21, 48, 0.44);
-      --panel-solid: rgba(252, 250, 255, 0.96); --hole-bg: #ede9f7; --danger: #dc2626;
     }
     [data-theme="moss"] {
       --bg: #050b08; --mesh-1: #166534; --mesh-2: #3f6212; --mesh-3: #065f46;
@@ -130,7 +99,46 @@
       --bg: #0d050a; --mesh-1: #831843; --mesh-2: #6b21a8; --mesh-3: #500724;
       --accent: #f9a8d4; --accent-rgb: 249, 168, 212; --panel-solid: rgba(22, 9, 17, 0.95); --hole-bg: #150810;
     }
+
+    /* 라이트 테마군 */
+    [data-theme="snow"] {
+      color-scheme: light;
+      --bg: #f3f4f7; --mesh-1: #c7d2fe; --mesh-2: #fbcfe8; --mesh-3: #bae6fd;
+      --accent: #312e81; --accent-rgb: 49, 46, 129; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(15, 23, 42, 0.085); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #111827; --text-secondary: rgba(17, 24, 39, 0.62); --text-muted: rgba(17, 24, 39, 0.42);
+      --panel-solid: rgba(255, 255, 255, 0.96); --hole-bg: #eceef4; --danger: #dc2626;
+    }
+    [data-theme="sakura"] {
+      color-scheme: light;
+      --bg: #fdf4f7; --mesh-1: #fbcfe8; --mesh-2: #fed7aa; --mesh-3: #e9d5ff;
+      --accent: #9d174d; --accent-rgb: 157, 23, 77; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(131, 24, 67, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #27121b; --text-secondary: rgba(39, 18, 27, 0.64); --text-muted: rgba(39, 18, 27, 0.44);
+      --panel-solid: rgba(255, 250, 252, 0.96); --hole-bg: #f8eaf0; --danger: #be123c;
+    }
+    [data-theme="glacier"] {
+      color-scheme: light;
+      --bg: #f1f8fb; --mesh-1: #bae6fd; --mesh-2: #a5f3fc; --mesh-3: #c7d2fe;
+      --accent: #075985; --accent-rgb: 7, 89, 133; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(12, 74, 110, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #0f2430; --text-secondary: rgba(15, 36, 48, 0.64); --text-muted: rgba(15, 36, 48, 0.44);
+      --panel-solid: rgba(250, 253, 255, 0.96); --hole-bg: #e4f1f7; --danger: #dc2626;
+    }
+    [data-theme="lavender"] {
+      color-scheme: light;
+      --bg: #f6f4fb; --mesh-1: #ddd6fe; --mesh-2: #fbcfe8; --mesh-3: #c7d2fe;
+      --accent: #5b21b6; --accent-rgb: 91, 33, 182; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(76, 29, 149, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #1e1530; --text-secondary: rgba(30, 21, 48, 0.64); --text-muted: rgba(30, 21, 48, 0.44);
+      --panel-solid: rgba(252, 250, 255, 0.96); --hole-bg: #ede9f7; --danger: #dc2626;
+    }
     [data-theme="mint"] {
+      color-scheme: light;
       --bg: #f1fbf8; --mesh-1: #a7f3d0; --mesh-2: #99f6e4; --mesh-3: #bae6fd;
       --accent: #065f46; --accent-rgb: 6, 95, 70; --accent-text: #ffffff;
       --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
@@ -139,6 +147,7 @@
       --panel-solid: rgba(250, 255, 253, 0.96); --hole-bg: #e3f5ef; --danger: #dc2626;
     }
     [data-theme="sand"] {
+      color-scheme: light;
       --bg: #f7f4ee; --mesh-1: #e7dec8; --mesh-2: #fed7aa; --mesh-3: #e2e8f0;
       --accent: #6b4423; --accent-rgb: 107, 68, 35; --accent-text: #ffffff;
       --surface-1: rgba(255, 255, 255, 0.8); --surface-2: rgba(255, 255, 255, 0.95);
@@ -147,7 +156,25 @@
       --panel-solid: rgba(253, 251, 247, 0.96); --hole-bg: #efe9de; --danger: #dc2626;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--accent-rgb), 0.26) transparent;
+    }
+
+    /* 전 영역 글래스 커스텀 스크롤바 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-rgb), 0.24);
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.46); }
+    ::-webkit-scrollbar-corner { background: transparent; }
 
     html {
       overflow-x: clip;
@@ -176,7 +203,7 @@
     input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
-    .ico { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; }
+    .ico { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; }
     .ico-sm { width: 13px; height: 13px; }
 
     .atelier-check {
@@ -292,7 +319,7 @@
     }
     .rail-deep-btn:hover { opacity: 0.92; transform: translateY(-1px); }
 
-    .mobile-deep-btn { display: none; }
+    .mobile-only-ctrl { display: none; }
 
     /* 메인 에디토리얼 캔버스 */
     .studio-main {
@@ -310,6 +337,7 @@
     .ed-title em { font-style: italic; color: var(--accent); }
 
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .theme-pills {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px;
       border-radius: 999px; border: 1px solid var(--hairline); background: var(--surface-1);
@@ -452,7 +480,7 @@
     .timer-subject-tag { margin-top: 8px; font-size: 12px; color: var(--accent); }
     .timer-actions { display: flex; gap: 10px; }
 
-    .subject-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; max-height: 230px; overflow-y: auto; }
+    .subject-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; max-height: 230px; overflow-y: auto; padding-right: 2px; }
     .subject-item { display: flex; flex-direction: column; gap: 7px; padding: 11px 14px; border-radius: 14px; background: rgba(var(--accent-rgb), 0.035); border: 1px solid var(--hairline); transition: all 0.22s ease; }
     .subject-item.running { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.11); }
     .subject-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -463,16 +491,17 @@
     .goal-mini-bar { height: 2.5px; width: 100%; background: var(--hairline); border-radius: 999px; overflow: hidden; }
     .goal-mini-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
 
-    .reflection-log { display: flex; flex-direction: column; gap: 7px; max-height: 150px; overflow-y: auto; }
-    .reflection-item { padding: 9px 12px; border-radius: 12px; background: rgba(var(--accent-rgb), 0.035); border: 1px solid var(--hairline); font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
-    .reflection-meta { font-size: 10.5px; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 8px; }
+    .reflection-log { display: flex; flex-direction: column; gap: 7px; max-height: 165px; overflow-y: auto; padding-right: 2px; }
+    .reflection-item { padding: 9px 12px; border-radius: 12px; background: rgba(var(--accent-rgb), 0.035); border: 1px solid var(--hairline); font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .reflection-meta { font-size: 10.5px; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     .empty-state { padding: 24px 14px; text-align: center; color: var(--text-secondary); font-size: 12.5px; border: 1px dashed var(--hairline); border-radius: 14px; line-height: 1.6; }
 
     /* 2. 플래너 */
     .progress-bar-wrap { height: 4px; background: var(--hairline); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
     .progress-bar-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-    .todo-list { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+    .planner-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .todo-list { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
     .todo-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: 14px; background: rgba(var(--accent-rgb), 0.035); border: 1px solid var(--hairline); transition: all 0.25s ease; }
     .todo-item.done { opacity: 0.46; }
     .todo-item.done .todo-text { text-decoration: line-through; }
@@ -508,8 +537,10 @@
     .donut-chart { width: 164px; height: 164px; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .donut-hole { width: 112px; height: 112px; border-radius: 50%; background: var(--hole-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; transition: background 0.6s ease; }
     .week-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 180px; gap: 8px; padding-top: 22px; }
-    .bar-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
-    .bar-fill { width: 100%; max-width: 34px; background: linear-gradient(180deg, var(--accent), rgba(var(--accent-rgb), 0.22)); border-radius: 9px 9px 4px 4px; min-height: 6px; transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; cursor: pointer; }
+    .bar-fill { width: 100%; max-width: 34px; background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.7), rgba(var(--accent-rgb), 0.18)); border-radius: 9px 9px 4px 4px; min-height: 6px; transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1); border: 1px solid transparent; }
+    .bar-col.selected .bar-fill { background: linear-gradient(180deg, var(--accent), rgba(var(--accent-rgb), 0.35)); border-color: var(--accent); box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.35); }
+    .bar-col.selected .bar-day-lbl { color: var(--accent); font-weight: 700; }
 
     /* 5. 설정 */
     .settings-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
@@ -560,48 +591,101 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* 모바일 / 태블릿 비율 & 배율 정밀 보정 (<= 960px) */
+    /* =================================================================
+       모바일 전용 UI 전면 개편 (<= 960px)
+       ================================================================= */
     @media (max-width: 960px) {
       body, body * { cursor: auto !important; }
       .magnetic-cursor, .cursor-aura, #trailCanvas { display: none !important; }
       .glass-input, .note-area { font-size: 16px; }
       .studio-shell { grid-template-columns: minmax(0, 1fr); }
+
+      /* 하단 플로팅 독 네비게이션 바 */
       .studio-rail {
         position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 200;
         flex-direction: row; align-items: center;
-        padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
         border-right: none; border-top: 1px solid var(--hairline-strong);
         background: var(--panel-solid);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
       }
       .rail-brand, .rail-key, .rail-sound-row, .rail-bottom { display: none; }
       .rail-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 0; width: 100%; }
-      .rail-item { width: 100%; min-width: 0; padding: 7px 2px; justify-content: center; font-size: 10.5px; border-radius: 11px; }
+      .rail-item {
+        width: 100%; min-width: 0; padding: 7px 2px; justify-content: center;
+        font-size: 10.5px; border-radius: 12px; border: 1px solid transparent;
+      }
       .rail-item-left { flex-direction: column; gap: 3px; width: 100%; justify-content: center; }
       .rail-item-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; text-align: center; }
-      .rail-item.active { background: rgba(var(--accent-rgb), 0.16); border-color: rgba(var(--accent-rgb), 0.42); color: var(--accent); }
+      .rail-item.active {
+        background: rgba(var(--accent-rgb), 0.16);
+        border-color: rgba(var(--accent-rgb), 0.45);
+        color: var(--accent);
+        box-shadow: none;
+      }
       .rail-item.active::before { display: none; }
-      .mobile-deep-btn { display: inline-flex; }
-      .studio-main { padding: calc(18px + env(safe-area-inset-top)) 15px calc(88px + env(safe-area-inset-bottom)); gap: 16px; }
-      .editorial-topbar { padding-bottom: 14px; gap: 10px; align-items: flex-start; }
-      .topbar-right { width: 100%; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
-      .theme-pills { padding: 4px 7px; gap: 5px; flex-wrap: nowrap; flex-shrink: 0; }
+      .mobile-only-ctrl { display: inline-flex; }
+
+      /* 메인 캔버스 여백 & 간격 */
+      .studio-main {
+        padding: calc(16px + env(safe-area-inset-top)) 15px calc(94px + env(safe-area-inset-bottom));
+        gap: 15px;
+      }
+
+      /* 2단 모바일 헤더 */
+      .editorial-topbar {
+        flex-direction: column; align-items: stretch; gap: 10px;
+        padding-bottom: 12px;
+      }
+      .ed-kicker { margin-bottom: 4px; font-size: 10px; }
+      .ed-title { font-size: 27px; }
+      .topbar-right {
+        width: 100%; display: flex; align-items: center; justify-content: space-between;
+        gap: 8px; flex-wrap: wrap;
+      }
+      .topbar-actions { gap: 5px; }
+      .topbar-actions .pill-btn { padding: 5px 9px; font-size: 11.5px; }
+      .theme-pills {
+        padding: 4px 8px; gap: 6px; flex-wrap: nowrap; flex-shrink: 0;
+        margin-left: auto;
+      }
       .theme-dot-btn { width: 15px; height: 15px; flex-shrink: 0; }
-      .focus-bento, .study-grid, .analytics-grid, .settings-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-      .focus-right-stack, .analytics-stack { gap: 16px; }
+
+      /* 카드 & 그리드 1열 스택 */
+      .focus-bento, .study-grid, .analytics-grid, .settings-grid {
+        grid-template-columns: minmax(0, 1fr); gap: 15px;
+      }
+      .focus-right-stack { display: contents; }
+      .mobile-kpi-first { order: -1; }
+      .analytics-stack { gap: 15px; }
       .bento-card { padding: 18px; border-radius: 20px; }
+
+      /* KPI 3칸 컴팩트 타일 */
       .kpi-strip, .analytics-summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .kpi-tile { padding: 12px 10px; border-radius: 14px; text-align: center; }
-      .kpi-tile strong { font-size: 20px; }
+      .kpi-tile { padding: 12px 8px; border-radius: 15px; text-align: center; }
+      .kpi-tile span { font-size: 10.5px; margin-bottom: 4px; }
+      .kpi-tile strong { font-size: 19px; }
+
+      /* 타이머 스테이지 비율 최적화 */
+      .timer-stage { padding: 4px 0 2px; }
+      .pomo-modes { margin-bottom: 18px; gap: 5px; }
+      .pomo-modes .pill-btn { padding: 5px 10px; font-size: 11.5px; }
       .ring-box { width: 204px; height: 204px; margin-bottom: 18px; }
       .ring-box svg { width: 204px; height: 204px; }
       .ring-track, .ring-progress { cx: 102; cy: 102; r: 92; stroke-width: 3.2; }
       .timer-time { font-size: 48px; }
-      .timer-subject-tag { font-size: 11.5px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .timer-subject-tag { font-size: 11.5px; max-width: 152px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .timer-actions { width: 100%; justify-content: center; }
+      .timer-actions .btn-primary, .timer-actions .btn-ghost { flex: 1; max-width: 150px; padding: 10px 14px; }
+
+      /* 과목 & 폼 줄바꿈 */
       .subject-top { flex-wrap: wrap; }
-      .subject-controls { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px dashed var(--hairline); }
+      .subject-controls { width: 100%; justify-content: flex-end; padding-top: 6px; border-top: 1px dashed var(--hairline); }
       .inline-form .atelier-dd { flex: 1 1 130px; }
       .inline-form .btn-primary { width: 100%; }
-      #addSubjectForm .btn-primary { width: auto; }
+      #addSubjectForm .btn-primary, #addReflectionForm .pill-btn { width: auto; }
+
+      /* 도넛 & 주간 차트 */
       .donut-wrap { justify-content: center; gap: 18px; }
       .donut-chart { width: 144px; height: 144px; }
       .donut-hole { width: 98px; height: 98px; }
@@ -647,7 +731,7 @@
   </div>
 
   <div class="studio-shell">
-    <!-- 좌측 스튜디오 네비게이션 레일 (모바일: 하단 바) -->
+    <!-- 좌측 스튜디오 네비게이션 레일 (모바일: 하단 플로팅 독) -->
     <aside class="studio-rail">
       <div>
         <div class="rail-brand">
@@ -658,7 +742,7 @@
           </svg>
           <div>
             <div class="brand-name">ATELIER</div>
-            <div class="brand-ver">STUDY · v1.4.0</div>
+            <div class="brand-ver">STUDY · v1.5.0</div>
           </div>
         </div>
 
@@ -724,13 +808,15 @@
     <main class="studio-main" id="studioMain">
       <header class="editorial-topbar">
         <div>
-          <div class="ed-kicker" id="todayDateMeta">ARCHIVE · EDITION 1.4</div>
+          <div class="ed-kicker" id="todayDateMeta">ARCHIVE · EDITION 1.5</div>
           <h1 class="ed-title">Where <em>Focus</em> Becomes Depth.</h1>
         </div>
         <div class="topbar-right">
-          <div style="display:flex; gap:8px; align-items:center;">
+          <div class="topbar-actions">
             <button type="button" class="pill-btn" id="ddayBtn">D-DAY 설정</button>
-            <button type="button" class="pill-btn active mobile-deep-btn" id="mobileDeepFocusBtn">딥 포커스</button>
+            <button type="button" class="pill-btn mobile-only-ctrl" id="mobileAmbientBtn">공간음</button>
+            <button type="button" class="pill-btn mobile-only-ctrl" id="mobileRainBtn">빗소리</button>
+            <button type="button" class="pill-btn active mobile-only-ctrl" id="mobileDeepFocusBtn">딥 포커스</button>
           </div>
           <div class="theme-pills" id="quickThemePills" aria-label="대표 테마 전환"></div>
         </div>
@@ -741,7 +827,7 @@
         <div class="focus-bento">
           <div class="bento-card" id="timerCard">
             <div class="section-head">
-              <span class="section-title">CHRONOGRAPH · POMODORO</span>
+              <span class="section-title" id="timerModeTitle">CHRONOGRAPH · POMODORO</span>
               <span class="section-meta" id="pomoSessionLabel">0 SESSION</span>
             </div>
             <div class="timer-stage">
@@ -749,6 +835,7 @@
                 <button type="button" class="pill-btn active" id="modeFocusBtn" data-type="focus">집중 25m</button>
                 <button type="button" class="pill-btn" id="modeShortBtn" data-type="short">휴식 5m</button>
                 <button type="button" class="pill-btn" id="modeLongBtn" data-type="long">긴 휴식 15m</button>
+                <button type="button" class="pill-btn" id="modeStopwatchBtn" data-type="stopwatch">자유 집중</button>
               </div>
               <div class="ring-box">
                 <svg width="256" height="256">
@@ -774,7 +861,7 @@
           </div>
 
           <div class="focus-right-stack">
-            <div class="kpi-strip">
+            <div class="kpi-strip mobile-kpi-first">
               <div class="kpi-tile"><span>오늘 순공시간</span><strong id="totalStudyTime">00:00:00</strong></div>
               <div class="kpi-tile"><span>완료 세션</span><strong id="sessionCount">0회</strong></div>
               <div class="kpi-tile"><span>할 일 달성률</span><strong id="miniTodoRate">0%</strong></div>
@@ -799,7 +886,11 @@
             <div class="bento-card">
               <div class="section-head">
                 <span class="section-title">SESSION REFLECTION</span>
-                <span class="section-meta" id="reflectionCountMeta">0 LOGS</span>
+                <div style="display:flex; gap:5px; align-items:center;">
+                  <button type="button" class="pill-btn active" data-reffilter="TODAY" style="padding:4px 8px; font-size:11px;">오늘</button>
+                  <button type="button" class="pill-btn" data-reffilter="ALL" style="padding:4px 8px; font-size:11px;">전체</button>
+                  <span class="section-meta" id="reflectionCountMeta" style="margin-left:4px;">0</span>
+                </div>
               </div>
               <form class="inline-form" id="addReflectionForm" style="margin-bottom:12px;">
                 <input type="text" class="glass-input" id="reflectionInput" placeholder="세션 한 줄 회고 남기기..." />
@@ -837,10 +928,16 @@
             <button type="submit" class="btn-primary">목표 추가</button>
           </form>
 
-          <div style="display:flex; gap:6px; margin-top:16px; flex-wrap:wrap;">
-            <button type="button" class="pill-btn active" data-todofilter="ALL">전체</button>
-            <button type="button" class="pill-btn" data-todofilter="ACTIVE">진행 중</button>
-            <button type="button" class="pill-btn" data-todofilter="DONE">완료됨</button>
+          <div class="planner-toolbar">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="pill-btn active" data-todofilter="ALL">전체</button>
+              <button type="button" class="pill-btn" data-todofilter="ACTIVE">진행 중</button>
+              <button type="button" class="pill-btn" data-todofilter="DONE">완료됨</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="pill-btn" id="carryOverTodoBtn">미완료 내일로 이월</button>
+              <button type="button" class="pill-btn" id="clearDoneTodoBtn" style="color:var(--danger);">완료 항목 정리</button>
+            </div>
           </div>
 
           <div class="todo-list" id="todoList"></div>
@@ -893,7 +990,7 @@
                 <div class="flashcard-face">
                   <span class="fc-deck-badge" id="fcDeckTag">GENERAL</span>
                   <div class="fc-word" id="fcFront">암기 카드가 비어 있습니다</div>
-                  <div class="fc-hint">클릭 또는 SPACE로 뒤집기</div>
+                  <div class="fc-hint">클릭 · SPACE 뒤집기 · 1/2/3 채점</div>
                 </div>
                 <div class="flashcard-face flashcard-back">
                   <span class="fc-deck-badge" id="fcStatusTag">ANSWER</span>
@@ -916,9 +1013,9 @@
               </div>
 
               <div class="review-row">
-                <button type="button" class="pill-btn" data-rating="AGAIN">다시 보기</button>
-                <button type="button" class="pill-btn" data-rating="HARD">어려움</button>
-                <button type="button" class="pill-btn" data-rating="GOOD">알겠다</button>
+                <button type="button" class="pill-btn" data-rating="AGAIN">1 · 다시 보기</button>
+                <button type="button" class="pill-btn" data-rating="HARD">2 · 어려움</button>
+                <button type="button" class="pill-btn" data-rating="GOOD">3 · 알겠다</button>
                 <button type="button" class="pill-btn" id="delCardBtn" style="color:var(--danger);">삭제</button>
               </div>
             </div>
@@ -965,7 +1062,7 @@
 
           <div class="analytics-grid">
             <div class="bento-card">
-              <div class="section-head"><span class="section-title">SUBJECT DISTRIBUTION</span><span class="section-meta">TODAY</span></div>
+              <div class="section-head"><span class="section-title">SUBJECT DISTRIBUTION</span><span class="section-meta" id="donutDateLabel">TODAY</span></div>
               <div class="donut-wrap">
                 <div class="donut-chart" id="donutChart">
                   <div class="donut-hole">
@@ -978,7 +1075,7 @@
             </div>
 
             <div class="bento-card">
-              <div class="section-head"><span class="section-title">WEEKLY FOCUS RHYTHM</span><span class="section-meta">LAST 7 DAYS</span></div>
+              <div class="section-head"><span class="section-title">WEEKLY FOCUS RHYTHM</span><span class="section-meta">막대 클릭 시 일자별 조회</span></div>
               <div class="week-bars" id="weekBars"></div>
             </div>
           </div>
@@ -1110,7 +1207,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'atelier_study_v14_data';
+    const STORAGE_KEY = 'atelier_study_v15_data';
 
     const THEMES = [
       { id: 'silk', name: '미드나잇 실크', desc: '코발트·바이올렛', bg: '#07080d', m1: '#3b4cca', acc: '#d8c3ff', quick: true },
@@ -1284,7 +1381,7 @@
       const manifest = { name: 'ATELIER STUDY', short_name: 'ATELIER', start_url: location.href.split('#')[0], display: 'standalone', background_color: '#07080d', theme_color: '#07080d', icons: [{ src: png, sizes: '512x512', type: 'image/png' }] };
       document.getElementById('pwaManifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const sw = `const C='atelier-v140';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(k=>k.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(k=>k.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
+        const sw = `const C='atelier-v150';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(k=>k.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(k=>k.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
         navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
       }
     })();
@@ -1304,7 +1401,7 @@
       showToast(p === 'granted' ? '세션 종료 알림이 허용되었습니다.' : '알림이 허용되지 않았습니다.');
     };
 
-    /* 상태 관리 */
+    /* 상태 관리 & 타이머 영속화 */
     const systemPrefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isTouchDevice = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
     const getCleanState = () => {
@@ -1314,11 +1411,19 @@
         masterVolume: 50, ambientVolume: 70, rainVolume: 70,
         trailEnabled: !isTouchDevice, reducedMotion: !!systemPrefersReduced,
         pomoConfig: { focus: 25, short: 5, long: 15 },
+        timerState: {
+          mode: 'focus',
+          running: false,
+          remainingSec: 25 * 60,
+          elapsedSec: 0,
+          targetEndAt: null,
+          lastTickAt: null
+        },
         subjects: [], activeSubjectId: '', sessions: 0, dday: { title: '', date: '' },
         reflections: [], todos: [], flashcards: [],
         notes: [{ id: 'n_init', title: '기본 노트', content: '', updatedAt: '' }],
         activeNoteId: 'n_init',
-        history: { [today]: { seconds: 0, sessions: 0 } }
+        history: { [today]: { seconds: 0, sessions: 0, subjects: [] } }
       };
     };
 
@@ -1334,8 +1439,8 @@
         ],
         activeSubjectId: 's1', sessions: 3, dday: { title: '기말고사', date: getDateKey(16) },
         reflections: [
-          { id: 'r1', subject: '수학', note: '정적분 치환 구간 계산 실수 줄이기 완료.', time: '오늘' },
-          { id: 'r2', subject: '영어', note: '지문 빈칸 근거 문장 표시 습관 유지.', time: '오늘' }
+          { id: 'r1', subject: '수학', note: '정적분 치환 구간 계산 실수 줄이기 완료.', date: d0, time: '16:20' },
+          { id: 'r2', subject: '영어', note: '지문 빈칸 근거 문장 표시 습관 유지.', date: d1, time: '20:10' }
         ],
         todos: [
           { id: 't1', subject: '수학', priority: '높음', text: '정적분 활용 기출 10문제 풀이', done: false },
@@ -1351,7 +1456,12 @@
           { id: 'n2', title: '오답 체크', content: '적분 구간 설정 실수 줄이기.', updatedAt: d1 }
         ],
         activeNoteId: 'n1',
-        history: { [d3]: { seconds: 5400, sessions: 2 }, [d2]: { seconds: 7200, sessions: 3 }, [d1]: { seconds: 9000, sessions: 4 }, [d0]: { seconds: 7800, sessions: 3 } }
+        history: {
+          [d3]: { seconds: 5400, sessions: 2, subjects: [{ name: '수학', color: '#8ab4ff', seconds: 3600 }, { name: '과학', color: '#99f6e4', seconds: 1800 }] },
+          [d2]: { seconds: 7200, sessions: 3, subjects: [{ name: '영어', color: '#d8c3ff', seconds: 4200 }, { name: '수학', color: '#8ab4ff', seconds: 3000 }] },
+          [d1]: { seconds: 9000, sessions: 4, subjects: [{ name: '수학', color: '#8ab4ff', seconds: 5400 }, { name: '영어', color: '#d8c3ff', seconds: 3600 }] },
+          [d0]: { seconds: 7800, sessions: 3, subjects: [{ name: '수학', color: '#8ab4ff', seconds: 3600 }, { name: '영어', color: '#d8c3ff', seconds: 2400 }, { name: '과학', color: '#99f6e4', seconds: 1800 }] }
+        }
       };
     };
 
@@ -1360,35 +1470,62 @@
       const m = { ...clean, ...(raw || {}) };
       if (!THEMES.some((t) => t.id === m.theme)) m.theme = 'silk';
       m.pomoConfig = { ...clean.pomoConfig, ...(raw?.pomoConfig || {}) };
+      m.timerState = { ...clean.timerState, ...(raw?.timerState || {}) };
       m.dday = { ...clean.dday, ...(raw?.dday || {}) };
       m.history = { ...(raw?.history || {}) };
       m.subjects = Array.isArray(m.subjects) ? m.subjects.map((s) => ({ sessions: 0, ...s })) : [];
-      m.reflections = Array.isArray(m.reflections) ? m.reflections : [];
+      m.reflections = Array.isArray(m.reflections) ? m.reflections.map((r) => ({ date: getDateKey(0), ...r })) : [];
       if (!Array.isArray(m.notes) || !m.notes.length) m.notes = clean.notes;
       if (!m.notes.some((n) => n.id === m.activeNoteId)) m.activeNoteId = m.notes[0].id;
       return m;
     }
 
-    let state = normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('atelier_study_v13_data') || localStorage.getItem('atelier_study_v12_data') || localStorage.getItem('atelier_study_v11_data') || localStorage.getItem('atelier_study_v10_data') || localStorage.getItem('atelier_study_v6_data')));
+    let state = normalizeState(JSON.parse(
+      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem('atelier_study_v14_data') ||
+      localStorage.getItem('atelier_study_v13_data') ||
+      localStorage.getItem('atelier_study_v12_data')
+    ));
+
+    function buildTodayHistoryEntry() {
+      return {
+        seconds: state.subjects.reduce((a, s) => a + (s.seconds || 0), 0),
+        sessions: state.sessions || 0,
+        subjects: state.subjects.filter((s) => (s.seconds || 0) > 0).map((s) => ({ name: s.name, color: s.color, seconds: s.seconds || 0 }))
+      };
+    }
+
     function syncHistoryToday() {
       const today = getDateKey(0);
-      state.history[today] = { seconds: state.subjects.reduce((a, s) => a + (s.seconds || 0), 0), sessions: state.sessions || 0 };
+      state.history[today] = buildTodayHistoryEntry();
     }
+
     function checkRolloverDate() {
       const today = getDateKey(0);
       if (state.lastActiveDate && state.lastActiveDate !== today) {
-        state.history[state.lastActiveDate] = { seconds: state.subjects.reduce((a, s) => a + (s.seconds || 0), 0), sessions: state.sessions || 0 };
+        state.history[state.lastActiveDate] = buildTodayHistoryEntry();
         state.subjects.forEach((s) => { s.seconds = 0; s.sessions = 0; });
-        state.sessions = 0; state.lastActiveDate = today; syncHistoryToday(); saveState();
-      } else { state.lastActiveDate = today; syncHistoryToday(); }
+        state.sessions = 0;
+        state.lastActiveDate = today;
+        syncHistoryToday();
+        saveState();
+      } else {
+        state.lastActiveDate = today;
+        syncHistoryToday();
+      }
     }
-    function saveState() { syncHistoryToday(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function saveState() {
+      syncHistoryToday();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
     checkRolloverDate();
 
     const now = new Date();
-    document.getElementById('todayDateMeta').textContent = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')} · EDITION 1.4`;
+    document.getElementById('todayDateMeta').textContent = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')} · EDITION 1.5`;
 
-    /* 탭 전환 + 스크롤 초기화 */
+    /* 탭 전환 */
+    let selectedAnalyticsDate = getDateKey(0);
     function switchTabByName(name) {
       const btn = document.querySelector(`.rail-item[data-tab="${name}"]`);
       if (!btn) return;
@@ -1499,9 +1636,8 @@
       animateParticles();
     }
 
-    /* 타이머 & 세션 회고 */
-    let currentPomoType = 'focus', pomoTotal = state.pomoConfig.focus * 60, remainingSec = pomoTotal;
-    let targetEndAt = null, lastAccumAt = null, timerInterval = null;
+    /* 타이머 (포모도로 + 스톱워치 + 새로고침 영속 복구) & 회고 */
+    let timerInterval = null;
     const timerCard = document.getElementById('timerCard');
 
     function syncPomoModeButtons() {
@@ -1511,18 +1647,34 @@
       document.getElementById('cfgFocusMin').value = state.pomoConfig.focus;
       document.getElementById('cfgShortMin').value = state.pomoConfig.short;
       document.getElementById('cfgLongMin').value = state.pomoConfig.long;
+      document.querySelectorAll('.pomo-modes .pill-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.type === state.timerState.mode);
+      });
     }
 
     function updateTimerUI() {
-      const str = formatMMSS(remainingSec);
+      const ts = state.timerState;
+      const isSw = ts.mode === 'stopwatch';
+      document.getElementById('timerModeTitle').textContent = isSw ? 'CHRONOGRAPH · FREE FOCUS' : 'CHRONOGRAPH · POMODORO';
+
+      const displaySec = isSw ? (ts.elapsedSec || 0) : (ts.remainingSec || 0);
+      const str = isSw && displaySec >= 3600 ? formatHHMMSS(displaySec) : formatMMSS(displaySec);
       document.getElementById('timerDisplay').textContent = str;
       document.getElementById('deepTimeDisplay').textContent = str;
-      document.title = timerInterval ? `(${str}) ATELIER STUDY` : 'ATELIER STUDY — v1.4.0';
-      const ratio = pomoTotal > 0 ? Math.max(0, Math.min(1, remainingSec / pomoTotal)) : 0;
+      document.title = timerInterval ? `(${str}) ATELIER STUDY` : 'ATELIER STUDY — v1.5.0';
+
       const isMob = window.innerWidth <= 960;
       const circ = isMob ? 2 * Math.PI * 92 : 741;
+      let ratio = 0;
+      if (isSw) {
+        ratio = ((displaySec % 3600) / 3600);
+      } else {
+        const total = (state.pomoConfig[ts.mode] || 25) * 60;
+        ratio = total > 0 ? Math.max(0, Math.min(1, displaySec / total)) : 0;
+      }
       document.getElementById('ringProgress').style.strokeDasharray = circ;
       document.getElementById('ringProgress').style.strokeDashoffset = circ - ratio * circ;
+
       const activeSub = state.subjects.find((s) => s.id === state.activeSubjectId);
       const label = activeSub ? `집중 과목 · ${activeSub.name}` : '과목을 추가하거나 선택하세요';
       document.getElementById('activeSubjectLabel').textContent = label;
@@ -1530,6 +1682,7 @@
       document.getElementById('deepSubjectLabel').textContent = activeSub ? activeSub.name : '집중 과목 선택';
       timerCard.classList.toggle('is-breathing', !!timerInterval);
       document.getElementById('startTimerBtn').querySelector('span').textContent = timerInterval ? '일시정지' : '몰입 시작';
+      document.getElementById('resetTimerBtn').querySelector('span').textContent = isSw && (ts.elapsedSec || 0) > 0 ? '기록 정산' : '초기화';
     }
     window.addEventListener('resize', updateTimerUI);
 
@@ -1544,33 +1697,52 @@
       });
     }
 
+    let reflectionFilter = 'TODAY';
     function recordReflection(noteText, subjectName = '') {
       const cleanNote = (noteText || '').trim();
       if (!cleanNote) return;
       const subName = subjectName || state.subjects.find((s) => s.id === state.activeSubjectId)?.name || '일반';
       const tNow = new Date();
       const stamp = `${String(tNow.getHours()).padStart(2, '0')}:${String(tNow.getMinutes()).padStart(2, '0')}`;
-      state.reflections.unshift({ id: 'r' + Date.now(), subject: subName, note: cleanNote, time: stamp });
-      if (state.reflections.length > 30) state.reflections.length = 30;
+      state.reflections.unshift({ id: 'r' + Date.now(), subject: subName, note: cleanNote, date: getDateKey(0), time: stamp });
+      if (state.reflections.length > 50) state.reflections.length = 50;
       saveState();
       renderReflections();
     }
 
     function renderReflections() {
       const box = document.getElementById('reflectionLog');
-      document.getElementById('reflectionCountMeta').textContent = `${state.reflections.length} LOGS`;
+      const todayKey = getDateKey(0);
+      const list = reflectionFilter === 'TODAY' ? state.reflections.filter((r) => (r.date || todayKey) === todayKey) : state.reflections;
+      document.getElementById('reflectionCountMeta').textContent = `${list.length}`;
       box.innerHTML = '';
-      if (!state.reflections.length) {
-        box.innerHTML = `<div class="empty-state" style="padding:14px;">아직 남긴 세션 회고가 없습니다.<br>집중을 마친 뒤 배운 점이나 집중도를 짧게 남겨보세요.</div>`;
+      if (!list.length) {
+        box.innerHTML = `<div class="empty-state" style="padding:14px;">${reflectionFilter === 'TODAY' ? '오늘 남긴 세션 회고가 없습니다.' : '저장된 세션 회고가 없습니다.'}</div>`;
         return;
       }
-      state.reflections.forEach((r) => {
+      list.forEach((r) => {
         const div = document.createElement('div');
         div.className = 'reflection-item';
-        div.innerHTML = `<div class="reflection-meta"><strong style="color:var(--accent);">${r.subject}</strong><span>${r.time}</span></div><div style="word-break:break-word;">${r.note}</div>`;
+        const dLbl = r.date && r.date !== todayKey ? `${getShortDayLabel(r.date)} · ` : '';
+        div.innerHTML = `
+          <div class="reflection-meta">
+            <div><strong style="color:var(--accent);">${r.subject}</strong> <span style="margin-left:4px;">${dLbl}${r.time}</span></div>
+            <button type="button" class="pill-btn" data-delref="${r.id}" style="padding:2px 6px; font-size:10px; color:var(--danger);">삭제</button>
+          </div>
+          <div style="word-break:break-word;">${r.note}</div>
+        `;
+        div.querySelector('[data-delref]').onclick = () => {
+          state.reflections = state.reflections.filter((x) => x.id !== r.id);
+          saveState(); renderReflections();
+        };
         box.appendChild(div);
       });
     }
+
+    document.querySelectorAll('[data-reffilter]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-reffilter]').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); reflectionFilter = b.dataset.reffilter; renderReflections();
+    }));
 
     document.getElementById('addReflectionForm').onsubmit = (e) => {
       e.preventDefault();
@@ -1581,7 +1753,7 @@
       showToast('세션 회고가 저장되었습니다.');
     };
 
-    async function handleFocusSessionCompleted() {
+    async function handleFocusSessionCompleted(customTitle = '세션 한 줄 회고') {
       state.sessions = (state.sessions || 0) + 1;
       const activeSub = state.subjects.find((s) => s.id === state.activeSubjectId);
       if (activeSub) activeSub.sessions = (activeSub.sessions || 0) + 1;
@@ -1592,7 +1764,7 @@
         try { new Notification('ATELIER STUDY', { body: '집중 세션이 끝났습니다.' }); } catch {}
       }
       const res = await openAtelierModal({
-        title: '세션 한 줄 회고',
+        title: customTitle,
         desc: `${activeSub ? activeSub.name + ' · ' : ''}방금 끝난 집중 세션의 한 줄 메모를 남겨보세요.`,
         fields: [{ type: 'text', placeholder: '예: 문제 풀이 속도 페이스 좋았음, 헷갈린 개념 정리 필요' }],
         confirmText: '저장'
@@ -1604,21 +1776,40 @@
     }
 
     function tickTimestampTimer() {
-      if (!targetEndAt) return;
+      const ts = state.timerState;
+      if (!ts.running || !ts.lastTickAt) return;
       const nowMs = Date.now();
-      if (currentPomoType === 'focus' && state.activeSubjectId && lastAccumAt) {
-        const sec = Math.floor((nowMs - lastAccumAt) / 1000);
-        if (sec >= 1) {
+      const elapsedDelta = Math.floor((nowMs - ts.lastTickAt) / 1000);
+
+      if (elapsedDelta >= 1) {
+        const isFocusCount = ts.mode === 'focus' || ts.mode === 'stopwatch';
+        const effectiveSec = ts.mode === 'stopwatch'
+          ? elapsedDelta
+          : Math.min(elapsedDelta, ts.remainingSec || 0);
+
+        if (isFocusCount && state.activeSubjectId && effectiveSec > 0) {
           const sub = state.subjects.find((s) => s.id === state.activeSubjectId);
-          if (sub) sub.seconds = (sub.seconds || 0) + sec;
-          lastAccumAt += sec * 1000; saveState(); renderSubjects();
+          if (sub) sub.seconds = (sub.seconds || 0) + effectiveSec;
         }
+
+        if (ts.mode === 'stopwatch') {
+          ts.elapsedSec = (ts.elapsedSec || 0) + elapsedDelta;
+        } else {
+          ts.remainingSec = Math.max(0, (ts.remainingSec || 0) - elapsedDelta);
+        }
+        ts.lastTickAt += elapsedDelta * 1000;
+        saveState();
+        renderSubjects();
       }
-      const left = Math.max(0, Math.ceil((targetEndAt - nowMs) / 1000));
-      remainingSec = left; updateTimerUI();
-      if (left <= 0) {
-        const wasFocus = currentPomoType === 'focus';
-        clearInterval(timerInterval); timerInterval = null; targetEndAt = null; lastAccumAt = null; remainingSec = pomoTotal;
+
+      updateTimerUI();
+
+      if (ts.mode !== 'stopwatch' && (ts.remainingSec || 0) <= 0) {
+        const wasFocus = ts.mode === 'focus';
+        clearInterval(timerInterval); timerInterval = null;
+        ts.running = false; ts.targetEndAt = null; ts.lastTickAt = null;
+        ts.remainingSec = (state.pomoConfig[ts.mode] || 25) * 60;
+        saveState();
         updateTimerUI();
         playChime();
         if (wasFocus) handleFocusSessionCompleted();
@@ -1627,23 +1818,66 @@
     }
 
     function toggleTimer() {
+      const ts = state.timerState;
       if (timerInterval) {
-        tickTimestampTimer(); clearInterval(timerInterval); timerInterval = null; targetEndAt = null; lastAccumAt = null;
+        tickTimestampTimer();
+        clearInterval(timerInterval); timerInterval = null;
+        ts.running = false; ts.targetEndAt = null; ts.lastTickAt = null;
         saveState(); updateTimerUI(); renderSubjects();
       } else {
-        const nowMs = Date.now(); targetEndAt = nowMs + remainingSec * 1000; lastAccumAt = nowMs;
-        timerInterval = setInterval(tickTimestampTimer, 250); updateTimerUI(); renderSubjects();
+        const nowMs = Date.now();
+        ts.running = true;
+        ts.lastTickAt = nowMs;
+        ts.targetEndAt = ts.mode === 'stopwatch' ? null : nowMs + (ts.remainingSec || 0) * 1000;
+        saveState();
+        timerInterval = setInterval(tickTimestampTimer, 250);
+        updateTimerUI(); renderSubjects();
       }
+    }
+
+    function restorePersistedTimer() {
+      const ts = state.timerState;
+      if (ts.running && ts.lastTickAt) {
+        tickTimestampTimer();
+        if (ts.running) {
+          timerInterval = setInterval(tickTimestampTimer, 250);
+        }
+      }
+      updateTimerUI();
     }
 
     document.getElementById('startTimerBtn').onclick = toggleTimer;
     document.getElementById('deepToggleBtn').onclick = toggleTimer;
-    document.getElementById('resetTimerBtn').onclick = () => { clearInterval(timerInterval); timerInterval = null; targetEndAt = null; lastAccumAt = null; remainingSec = pomoTotal; updateTimerUI(); renderSubjects(); };
+
+    document.getElementById('resetTimerBtn').onclick = async () => {
+      const ts = state.timerState;
+      const wasStopwatchWithTime = ts.mode === 'stopwatch' && (ts.elapsedSec || 0) >= 60;
+      clearInterval(timerInterval); timerInterval = null;
+      ts.running = false; ts.targetEndAt = null; ts.lastTickAt = null;
+      if (ts.mode === 'stopwatch') {
+        ts.elapsedSec = 0;
+      } else {
+        ts.remainingSec = (state.pomoConfig[ts.mode] || 25) * 60;
+      }
+      saveState(); updateTimerUI(); renderSubjects();
+      if (wasStopwatchWithTime) {
+        await handleFocusSessionCompleted('자유 집중 세션 정산');
+      }
+    };
+
     document.querySelectorAll('.pomo-modes .pill-btn').forEach((b) => {
       b.addEventListener('click', () => {
-        document.querySelectorAll('.pomo-modes .pill-btn').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active'); currentPomoType = b.dataset.type; pomoTotal = state.pomoConfig[currentPomoType] * 60; remainingSec = pomoTotal;
-        clearInterval(timerInterval); timerInterval = null; targetEndAt = null; lastAccumAt = null; updateTimerUI(); renderSubjects();
+        clearInterval(timerInterval); timerInterval = null;
+        const mode = b.dataset.type;
+        state.timerState = {
+          mode,
+          running: false,
+          remainingSec: mode === 'stopwatch' ? 0 : (state.pomoConfig[mode] || 25) * 60,
+          elapsedSec: 0,
+          targetEndAt: null,
+          lastTickAt: null
+        };
+        saveState(); syncPomoModeButtons(); updateTimerUI(); renderSubjects();
       });
     });
 
@@ -1743,7 +1977,7 @@
       saveState(); renderDday();
     };
 
-    /* 플래너 */
+    /* 플래너 + 완료 정리 / 내일 이월 */
     let todoFilter = 'ALL';
     function renderTodos() {
       const list = document.getElementById('todoList'); list.innerHTML = '';
@@ -1773,6 +2007,18 @@
       document.querySelectorAll('[data-todofilter]').forEach((x) => x.classList.remove('active'));
       b.classList.add('active'); todoFilter = b.dataset.todofilter; renderTodos();
     }));
+    document.getElementById('clearDoneTodoBtn').onclick = () => {
+      const doneCnt = state.todos.filter((t) => t.done).length;
+      if (!doneCnt) { showToast('정리할 완료 항목이 없습니다.'); return; }
+      state.todos = state.todos.filter((t) => !t.done);
+      saveState(); renderTodos(); showToast(`완료된 목표 ${doneCnt}개를 정리했습니다.`);
+    };
+    document.getElementById('carryOverTodoBtn').onclick = () => {
+      const activeList = state.todos.filter((t) => !t.done);
+      if (!activeList.length) { showToast('이월할 미완료 목표가 없습니다.'); return; }
+      activeList.forEach((t) => { if (!t.text.startsWith('[이월] ')) t.text = `[이월] ${t.text}`; });
+      saveState(); renderTodos(); showToast(`미완료 목표 ${activeList.length}개를 내일 우선 목록으로 표시했습니다.`);
+    };
 
     /* 플래시카드 숙련도 & 집중 복습 & 노트 */
     let fcIndex = 0, fcFilter = 'ALL', fcDeck = '';
@@ -1832,6 +2078,11 @@
       document.querySelectorAll('[data-rating]').forEach((b) => b.classList.toggle('active', b.dataset.rating === st));
     }
 
+    function rateCurrentCard(rating) {
+      const cards = getFilteredCards(); if (!cards.length) return;
+      cards[fcIndex].status = rating; saveState(); fcIndex++; renderFlashcards();
+    }
+
     document.getElementById('prevCardBtn').onclick = () => { fcIndex--; renderFlashcards(); };
     document.getElementById('nextCardBtn').onclick = () => { fcIndex++; renderFlashcards(); };
     document.getElementById('shuffleCardBtn').onclick = () => {
@@ -1839,10 +2090,7 @@
       for (let i = state.flashcards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.flashcards[i], state.flashcards[j]] = [state.flashcards[j], state.flashcards[i]]; }
       fcIndex = 0; saveState(); renderFlashcards(); showToast('카드 순서를 섞었습니다.');
     };
-    document.querySelectorAll('[data-rating]').forEach((b) => b.addEventListener('click', () => {
-      const cards = getFilteredCards(); if (!cards.length) return;
-      cards[fcIndex].status = b.dataset.rating; saveState(); fcIndex++; renderFlashcards();
-    }));
+    document.querySelectorAll('[data-rating]').forEach((b) => b.addEventListener('click', () => rateCurrentCard(b.dataset.rating)));
     document.getElementById('delCardBtn').onclick = () => {
       const cards = getFilteredCards(); if (!cards.length) return;
       state.flashcards = state.flashcards.filter((c) => c.id !== cards[fcIndex].id); saveState(); renderFlashcards();
@@ -1897,26 +2145,39 @@
       if (!ok) return; state.notes = state.notes.filter((n) => n.id !== cur.id); state.activeNoteId = state.notes[0].id; saveState(); renderNotes();
     };
 
-    /* 통계 */
+    /* 통계 (일자 클릭 시 과목별 히스토리 조회) */
     function renderAnalytics() {
-      const totalSec = state.subjects.reduce((a, b) => a + (b.seconds || 0), 0);
+      const todayKey = getDateKey(0);
+      const keys = [-6, -5, -4, -3, -2, -1, 0].map((o) => getDateKey(o));
+      if (!keys.includes(selectedAnalyticsDate)) selectedAnalyticsDate = todayKey;
+
+      const isToday = selectedAnalyticsDate === todayKey;
+      const dayRecord = isToday ? buildTodayHistoryEntry() : (state.history[selectedAnalyticsDate] || { seconds: 0, subjects: [] });
+      const totalSec = dayRecord.seconds || 0;
+      const subBreakdown = Array.isArray(dayRecord.subjects) ? dayRecord.subjects.filter((s) => (s.seconds || 0) > 0) : [];
+
+      document.getElementById('donutDateLabel').textContent = isToday ? 'TODAY' : `${selectedAnalyticsDate} (${getShortDayLabel(selectedAnalyticsDate)})`;
       document.getElementById('donutTotalText').textContent = `${Math.round(totalSec / 60)}분`;
+
       const legend = document.getElementById('donutLegend'); legend.innerHTML = '';
       if (!totalSec) {
         document.getElementById('donutChart').style.background = 'var(--hairline)';
-        legend.innerHTML = `<span style="color:var(--text-secondary);">오늘 기록된 순공시간이 없습니다.</span>`;
+        legend.innerHTML = `<span style="color:var(--text-secondary);">해당 날짜에 기록된 순공시간이 없습니다.</span>`;
+      } else if (!subBreakdown.length) {
+        document.getElementById('donutChart').style.background = 'var(--accent)';
+        legend.innerHTML = `<span style="color:var(--text-secondary);">총 ${Math.round(totalSec / 60)}분 기록됨 (상세 과목 내역 없음)</span>`;
       } else {
         let acc = 0;
-        const stops = state.subjects.filter((s) => (s.seconds || 0) > 0).map((s) => {
+        const stops = subBreakdown.map((s) => {
           const pct = (s.seconds / totalSec) * 100, start = acc; acc += pct;
           legend.innerHTML += `<div style="display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; border-radius:50%; background:${s.color}; display:inline-block;"></span><span>${s.name} — <strong>${Math.round(pct)}%</strong> (${Math.round(s.seconds / 60)}분)</span></div>`;
           return `${s.color} ${start}% ${acc}%`;
         });
         document.getElementById('donutChart').style.background = `conic-gradient(${stops.join(', ')})`;
       }
+
       const bars = document.getElementById('weekBars'); bars.innerHTML = '';
-      const keys = [-6, -5, -4, -3, -2, -1, 0].map((o) => getDateKey(o));
-      const minsArr = keys.map((k) => Math.round(((state.history[k]?.seconds) || 0) / 60));
+      const minsArr = keys.map((k) => Math.round(((k === todayKey ? buildTodayHistoryEntry().seconds : state.history[k]?.seconds) || 0) / 60));
       const weekSum = minsArr.reduce((a, b) => a + b, 0);
       const weekAvg = Math.round(weekSum / 7);
       const weekBest = Math.max(...minsArr, 0);
@@ -1927,7 +2188,11 @@
       const maxVal = Math.max(...minsArr, 60);
       keys.forEach((k, idx) => {
         const m = minsArr[idx], h = Math.max(5, Math.round((m / maxVal) * 100));
-        bars.innerHTML += `<div class="bar-col"><span style="font-size:11px; color:var(--text-secondary);">${m}m</span><div class="bar-fill" style="height:${h}%;"></div><span style="font-size:11px; color:var(--text-primary);">${getShortDayLabel(k)}</span></div>`;
+        const col = document.createElement('div');
+        col.className = `bar-col ${k === selectedAnalyticsDate ? 'selected' : ''}`;
+        col.innerHTML = `<span style="font-size:11px; color:var(--text-secondary);">${m}m</span><div class="bar-fill" style="height:${h}%;"></div><span class="bar-day-lbl" style="font-size:11px; color:var(--text-primary);">${getShortDayLabel(k)}</span>`;
+        col.onclick = () => { selectedAnalyticsDate = k; renderAnalytics(); };
+        bars.appendChild(col);
       });
     }
 
@@ -1936,116 +2201,155 @@
       const f = Math.max(1, Math.min(180, Number(document.getElementById('cfgFocusMin').value) || 25));
       const s = Math.max(1, Math.min(60, Number(document.getElementById('cfgShortMin').value) || 5));
       const l = Math.max(1, Math.min(90, Number(document.getElementById('cfgLongMin').value) || 15));
-      state.pomoConfig = { focus: f, short: s, long: l }; saveState(); syncPomoModeButtons();
-      clearInterval(timerInterval); timerInterval = null; targetEndAt = null; lastAccumAt = null;
-      pomoTotal = state.pomoConfig[currentPomoType] * 60; remainingSec = pomoTotal; updateTimerUI();
-      showToast(`집중 ${f}m · 휴식 ${s}m · 긴휴식 ${l}m 적용됨`);
+      state.pomoConfig = { focus: f, short: s, long: l };
+      clearInterval(timerInterval); timerInterval = null;
+      const mode = state.timerState.mode;
+      state.timerState = {
+        mode,
+        running: false,
+        remainingSec: mode === 'stopwatch' ? 0 : (state.pomoConfig[mode] || 25) * 60,
+        elapsedSec: 0,
+        targetEndAt: null,
+        lastTickAt: null
+      };
+      saveState(); syncPomoModeButtons(); updateTimerUI(); showToast('포모도로 시간 설정을 저장했습니다.');
     };
 
     const trailBtn = document.getElementById('toggleTrailBtn');
-    function syncTrailBtn() { trailBtn.textContent = state.trailEnabled ? 'ON' : 'OFF'; trailBtn.classList.toggle('active', !!state.trailEnabled); }
-    trailBtn.onclick = () => { state.trailEnabled = !state.trailEnabled; saveState(); syncTrailBtn(); };
+    function syncTrailBtn() {
+      trailBtn.textContent = state.trailEnabled ? 'ON' : 'OFF';
+      trailBtn.classList.toggle('active', !!state.trailEnabled);
+    }
+    syncTrailBtn();
+    trailBtn.onclick = () => {
+      state.trailEnabled = !state.trailEnabled; saveState(); syncTrailBtn();
+      if (!state.trailEnabled) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    };
 
     document.getElementById('exportDataBtn').onclick = () => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-      a.download = `atelier-study-${getDateKey(0)}.json`; a.click(); showToast('백업 파일(.JSON)이 저장되었습니다.');
+      a.download = `atelier-study-v150-${getDateKey(0)}.json`; a.click();
     };
     document.getElementById('importDataInput').onchange = (e) => {
       const file = e.target.files[0]; if (!file) return;
-      const r = new FileReader(); r.onload = () => {
-        try { state = normalizeState(JSON.parse(r.result)); checkRolloverDate(); saveState(); initAll(); showToast('복원 완료'); }
-        catch { showToast('올바른 JSON 파일이 아닙니다.'); }
-      }; r.readAsText(file);
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = normalizeState(JSON.parse(r.result));
+          clearInterval(timerInterval); timerInterval = null;
+          state.timerState.running = false; state.timerState.lastTickAt = null;
+          saveState(); renderAll(); showToast('백업 데이터를 복원했습니다.');
+        } catch { showToast('잘못된 JSON 파일입니다.'); }
+      };
+      r.readAsText(file);
     };
     document.getElementById('loadSampleBtn').onclick = async () => {
-      if (!await openAtelierModal({ title: '샘플 데이터 채우기', desc: '체험용 샘플 데이터를 채울까요?', confirmText: '채우기' })) return;
-      state = getSampleState(); saveState(); initAll(); showToast('샘플 데이터가 채워졌습니다.');
+      const ok = await openAtelierModal({ title: '샘플 데이터 불러오기', desc: '과목, 플래너, 암기 카드, 주간 통계 샘플을 채울까요?', confirmText: '채우기' });
+      if (!ok) return; clearInterval(timerInterval); timerInterval = null;
+      state = getSampleState(); saveState(); renderAll(); showToast('샘플 데이터가 채워졌습니다.');
     };
     document.getElementById('resetTodayBtn').onclick = async () => {
-      if (!await openAtelierModal({ title: '오늘 시간 초기화', desc: '오늘 순공시간과 세션을 0으로 비울까요?', confirmText: '초기화' })) return;
-      state.subjects.forEach((s) => { s.seconds = 0; s.sessions = 0; }); state.sessions = 0; saveState(); initAll(); showToast('오늘 순공시간이 초기화되었습니다.');
+      const ok = await openAtelierModal({ title: '오늘 집중 시간 초기화', desc: '오늘 누적 시간과 세션을 0으로 되돌릴까요?', confirmText: '초기화' });
+      if (!ok) return; state.subjects.forEach((s) => { s.seconds = 0; s.sessions = 0; }); state.sessions = 0;
+      saveState(); renderAll(); showToast('오늘 기록을 초기화했습니다.');
     };
     document.getElementById('resetAllBtn').onclick = async () => {
-      if (!await openAtelierModal({ title: '완전 초기화', desc: '모든 데이터를 백지로 되돌릴까요?', confirmText: '완전 초기화' })) return;
-      clearInterval(timerInterval); timerInterval = null; targetEndAt = null; lastAccumAt = null;
-      state = getCleanState(); saveState(); initAll(); showToast('완전 초기화되었습니다.');
+      const ok = await openAtelierModal({ title: '완전 백지 초기화', desc: '모든 과목, 목표, 카드, 노트, 통계 기록이 삭제됩니다.', confirmText: '완전 삭제' });
+      if (!ok) return; clearInterval(timerInterval); timerInterval = null;
+      localStorage.removeItem(STORAGE_KEY);
+      state = getCleanState(); saveState(); renderAll(); showToast('완전 백지 상태로 초기화했습니다.');
     };
 
-    /* 사운드 개별 믹서 & 딥 포커스 & 단축키 */
-    let audioCtx, ambientNodes = [], ambientGain = null, ambientOn = false, rainNode = null, rainGain = null, rainOn = false;
-    function getEffectiveGain(baseLevel, channelPct) {
-      const master = (state.masterVolume ?? 50) / 100;
-      const ch = (channelPct ?? 70) / 100;
-      return baseLevel * master * ch;
-    }
+    /* 딥 포커스 & 사운드 믹서 */
+    const deepOverlay = document.getElementById('deepOverlay');
+    const openDeep = () => deepOverlay.classList.add('open');
+    document.getElementById('deepFocusBtn').onclick = openDeep;
+    document.getElementById('mobileDeepFocusBtn').onclick = openDeep;
+    document.getElementById('exitDeepBtn').onclick = () => deepOverlay.classList.remove('open');
+
+    let audioCtx = null, ambientGain = null, rainGain = null, isAmbientOn = false, isRainOn = false;
+    function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
     function updateSoundGains() {
-      if (ambientGain && audioCtx) ambientGain.gain.setTargetAtTime(getEffectiveGain(0.08, state.ambientVolume ?? 70), audioCtx.currentTime, 0.05);
-      if (rainGain && audioCtx) rainGain.gain.setTargetAtTime(getEffectiveGain(0.14, state.rainVolume ?? 70), audioCtx.currentTime, 0.05);
+      const m = (state.masterVolume ?? 50) / 100;
+      const a = (state.ambientVolume ?? 70) / 100;
+      const r = (state.rainVolume ?? 70) / 100;
+      if (ambientGain && audioCtx) ambientGain.gain.setTargetAtTime(0.08 * m * a, audioCtx.currentTime, 0.2);
+      if (rainGain && audioCtx) rainGain.gain.setTargetAtTime(0.07 * m * r, audioCtx.currentTime, 0.2);
+    }
+    function syncSoundButtons() {
+      ['ambientBtn', 'hudAmbientBtn', 'mobileAmbientBtn'].forEach((id) => document.getElementById(id)?.classList.toggle('active', isAmbientOn));
+      ['rainBtn', 'hudRainBtn', 'mobileRainBtn'].forEach((id) => document.getElementById(id)?.classList.toggle('active', isRainOn));
     }
     function toggleAmbient() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (ambientOn) { ambientNodes.forEach((n) => n.stop()); ambientNodes = []; ambientOn = false; }
+      const c = getAudioCtx();
+      if (isAmbientOn) { if (ambientGain) ambientGain.gain.setTargetAtTime(0.0001, c.currentTime, 0.3); isAmbientOn = false; }
       else {
-        ambientGain = audioCtx.createGain(); ambientGain.gain.value = getEffectiveGain(0.08, state.ambientVolume ?? 70); ambientGain.connect(audioCtx.destination);
-        [146.83, 220, 261.63, 329.63].forEach((f) => { const o = audioCtx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(ambientGain); o.start(); ambientNodes.push(o); });
-        ambientOn = true;
+        ambientGain = c.createGain(); ambientGain.gain.value = 0.0001; ambientGain.connect(c.destination);
+        [174.61, 220.0, 261.63, 329.63].forEach((f) => { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(ambientGain); o.start(); });
+        isAmbientOn = true; updateSoundGains();
       }
       syncSoundButtons();
     }
     function toggleRain() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (rainOn) { rainNode.stop(); rainNode = null; rainOn = false; }
+      const c = getAudioCtx();
+      if (isRainOn) { if (rainGain) rainGain.gain.setTargetAtTime(0.0001, c.currentTime, 0.3); isRainOn = false; }
       else {
-        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate), d = buf.getChannelData(0);
+        const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = buf.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-        const n = audioCtx.createBufferSource(); n.buffer = buf; n.loop = true;
-        const flt = audioCtx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 650;
-        rainGain = audioCtx.createGain(); rainGain.gain.value = getEffectiveGain(0.14, state.rainVolume ?? 70);
-        n.connect(flt); flt.connect(rainGain); rainGain.connect(audioCtx.destination); n.start();
-        rainNode = n; rainOn = true;
+        const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+        const flt = c.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 720;
+        rainGain = c.createGain(); rainGain.gain.value = 0.0001;
+        src.connect(flt); flt.connect(rainGain); rainGain.connect(c.destination); src.start();
+        isRainOn = true; updateSoundGains();
       }
       syncSoundButtons();
     }
-    function syncSoundButtons() {
-      document.getElementById('ambientBtn').classList.toggle('active', ambientOn);
-      document.getElementById('hudAmbientBtn').classList.toggle('active', ambientOn);
-      document.getElementById('rainBtn').classList.toggle('active', rainOn);
-      document.getElementById('hudRainBtn').classList.toggle('active', rainOn);
-    }
-    document.getElementById('ambientBtn').onclick = toggleAmbient; document.getElementById('hudAmbientBtn').onclick = toggleAmbient;
-    document.getElementById('rainBtn').onclick = toggleRain; document.getElementById('hudRainBtn').onclick = toggleRain;
+    ['ambientBtn', 'hudAmbientBtn', 'mobileAmbientBtn'].forEach((id) => { document.getElementById(id).onclick = toggleAmbient; });
+    ['rainBtn', 'hudRainBtn', 'mobileRainBtn'].forEach((id) => { document.getElementById(id).onclick = toggleRain; });
 
-    const deepOverlay = document.getElementById('deepOverlay');
-    document.getElementById('deepFocusBtn').onclick = () => deepOverlay.classList.add('open');
-    document.getElementById('mobileDeepFocusBtn').onclick = () => deepOverlay.classList.add('open');
-    document.getElementById('exitDeepBtn').onclick = () => deepOverlay.classList.remove('open');
-
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkRolloverDate(); if (timerInterval) tickTimestampTimer(); });
-    window.addEventListener('keydown', (e) => {
-      if (modalEl.classList.contains('open')) { if (e.key === 'Escape') modalCancelBtn.click(); return; }
+    /* 키보드 단축키 (Space / Esc / 숫자 1·2·3 플래시카드 채점) */
+    document.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      if (e.code === 'Space') { e.preventDefault(); toggleTimer(); }
-      else if (e.key === 'Escape') { closeAtelierDropdown(); closeColorPopover(); deepOverlay.classList.remove('open'); }
-      else if (['1', '2', '3', '4', '5'].includes(e.key)) { switchTabByName({ '1': 'focus', '2': 'planner', '3': 'study', '4': 'analytics', '5': 'settings' }[e.key]); }
-      else if (document.getElementById('view-study').classList.contains('active')) {
-        if (e.key === 'ArrowLeft') { fcIndex--; renderFlashcards(); }
-        else if (e.key === 'ArrowRight') { fcIndex++; renderFlashcards(); }
+
+      if (e.code === 'Escape') {
+        deepOverlay.classList.remove('open');
+        closeAtelierDropdown();
+        closeColorPopover();
+        return;
       }
+
+      const activeTab = document.querySelector('.rail-item.active')?.dataset.tab;
+      if (activeTab === 'study') {
+        if (e.code === 'Space') { e.preventDefault(); stage.classList.toggle('flipped'); return; }
+        if (e.key === '1') { e.preventDefault(); rateCurrentCard('AGAIN'); return; }
+        if (e.key === '2') { e.preventDefault(); rateCurrentCard('HARD'); return; }
+        if (e.key === '3') { e.preventDefault(); rateCurrentCard('GOOD'); return; }
+        if (e.code === 'ArrowLeft') { e.preventDefault(); fcIndex--; renderFlashcards(); return; }
+        if (e.code === 'ArrowRight') { e.preventDefault(); fcIndex++; renderFlashcards(); return; }
+      }
+
+      if (e.code === 'Space') { e.preventDefault(); toggleTimer(); }
     });
 
-    let toastTimer = null;
     function showToast(msg) {
-      const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; t.classList.add('show');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+      const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg;
+      t.classList.add('show'); clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    function initAll() {
-      applyVisualSettings(); syncTrailBtn(); syncPomoModeButtons(); syncSoundButtons();
-      pomoTotal = state.pomoConfig[currentPomoType] * 60; remainingSec = pomoTotal;
-      updateTimerUI(); renderSubjects(); renderReflections(); renderDday(); renderTodos(); renderFlashcards(); renderNotes(); renderAnalytics();
+    function renderAll() {
+      applyVisualSettings();
+      syncPomoModeButtons();
+      restorePersistedTimer();
+      renderDday();
+      renderSubjects();
+      renderReflections();
+      renderTodos();
+      renderFlashcards();
+      renderNotes();
+      renderAnalytics();
     }
-    initAll();
+    renderAll();
   </script>
 </body>
 </html>
