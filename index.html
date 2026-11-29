@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ATELIER STUDY — v1.2.0</title>
+  <title>ATELIER STUDY — v1.3.0</title>
 
   <meta name="theme-color" content="#07080d" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -43,6 +43,7 @@
       --glass-blur: 28px;
     }
 
+    /* 기존 6종 */
     [data-theme="rose"] {
       --bg: #0e0609; --mesh-1: #be185d; --mesh-2: #ea580c; --mesh-3: #701a75;
       --accent: #ffd3b6; --accent-rgb: 255, 211, 182; --panel-solid: rgba(22, 10, 15, 0.95);
@@ -66,6 +67,84 @@
       --hairline: rgba(15, 23, 42, 0.085); --hairline-strong: rgba(255, 255, 255, 0.96);
       --text-primary: #111827; --text-secondary: rgba(17, 24, 39, 0.62); --text-muted: rgba(17, 24, 39, 0.42);
       --panel-solid: rgba(255, 255, 255, 0.96); --hole-bg: #eceef4; --danger: #dc2626;
+    }
+
+    /* 추가 14종 테마 */
+    [data-theme="abyss"] {
+      --bg: #030812; --mesh-1: #0369a1; --mesh-2: #1d4ed8; --mesh-3: #0e7490;
+      --accent: #7dd3fc; --accent-rgb: 125, 211, 252; --panel-solid: rgba(7, 16, 30, 0.95); --hole-bg: #061122;
+    }
+    [data-theme="matcha"] {
+      --bg: #060b07; --mesh-1: #3f6212; --mesh-2: #15803d; --mesh-3: #4d7c0f;
+      --accent: #bef264; --accent-rgb: 190, 242, 100; --panel-solid: rgba(12, 20, 13, 0.95); --hole-bg: #0a120b;
+    }
+    [data-theme="velvet"] {
+      --bg: #0a0412; --mesh-1: #6b21a8; --mesh-2: #9d174d; --mesh-3: #4c1d95;
+      --accent: #e9d5ff; --accent-rgb: 233, 213, 255; --panel-solid: rgba(18, 9, 28, 0.95); --hole-bg: #11081c;
+    }
+    [data-theme="sakura"] {
+      --bg: #fdf4f7; --mesh-1: #fbcfe8; --mesh-2: #fed7aa; --mesh-3: #e9d5ff;
+      --accent: #9d174d; --accent-rgb: 157, 23, 77; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(131, 24, 67, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #27121b; --text-secondary: rgba(39, 18, 27, 0.64); --text-muted: rgba(39, 18, 27, 0.44);
+      --panel-solid: rgba(255, 250, 252, 0.96); --hole-bg: #f8eaf0; --danger: #be123c;
+    }
+    [data-theme="espresso"] {
+      --bg: #0c0806; --mesh-1: #5c3a21; --mesh-2: #854d0e; --mesh-3: #3f2818;
+      --accent: #edd5b8; --accent-rgb: 237, 213, 184; --panel-solid: rgba(20, 14, 10, 0.95); --hole-bg: #130d09;
+    }
+    [data-theme="glacier"] {
+      --bg: #f1f8fb; --mesh-1: #bae6fd; --mesh-2: #a5f3fc; --mesh-3: #c7d2fe;
+      --accent: #075985; --accent-rgb: 7, 89, 133; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(12, 74, 110, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #0f2430; --text-secondary: rgba(15, 36, 48, 0.64); --text-muted: rgba(15, 36, 48, 0.44);
+      --panel-solid: rgba(250, 253, 255, 0.96); --hole-bg: #e4f1f7; --danger: #dc2626;
+    }
+    [data-theme="terracotta"] {
+      --bg: #100705; --mesh-1: #c2410c; --mesh-2: #b91c1c; --mesh-3: #9a3412;
+      --accent: #fdba74; --accent-rgb: 253, 186, 116; --panel-solid: rgba(24, 12, 9, 0.95); --hole-bg: #180b08;
+    }
+    [data-theme="lavender"] {
+      --bg: #f6f4fb; --mesh-1: #ddd6fe; --mesh-2: #fbcfe8; --mesh-3: #c7d2fe;
+      --accent: #5b21b6; --accent-rgb: 91, 33, 182; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(76, 29, 149, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #1e1530; --text-secondary: rgba(30, 21, 48, 0.64); --text-muted: rgba(30, 21, 48, 0.44);
+      --panel-solid: rgba(252, 250, 255, 0.96); --hole-bg: #ede9f7; --danger: #dc2626;
+    }
+    [data-theme="moss"] {
+      --bg: #050b08; --mesh-1: #166534; --mesh-2: #3f6212; --mesh-3: #065f46;
+      --accent: #86efac; --accent-rgb: 134, 239, 172; --panel-solid: rgba(10, 19, 14, 0.95); --hole-bg: #08120c;
+    }
+    [data-theme="citrus"] {
+      --bg: #100b03; --mesh-1: #ca8a04; --mesh-2: #ea580c; --mesh-3: #a16207;
+      --accent: #fef08a; --accent-rgb: 254, 240, 138; --panel-solid: rgba(24, 17, 6, 0.95); --hole-bg: #171005;
+    }
+    [data-theme="slate"] {
+      --bg: #080b10; --mesh-1: #334155; --mesh-2: #475569; --mesh-3: #1e293b;
+      --accent: #cbd5e1; --accent-rgb: 203, 213, 225; --panel-solid: rgba(15, 20, 29, 0.95); --hole-bg: #0c1119;
+    }
+    [data-theme="plum"] {
+      --bg: #0d050a; --mesh-1: #831843; --mesh-2: #6b21a8; --mesh-3: #500724;
+      --accent: #f9a8d4; --accent-rgb: 249, 168, 212; --panel-solid: rgba(22, 9, 17, 0.95); --hole-bg: #150810;
+    }
+    [data-theme="mint"] {
+      --bg: #f1fbf8; --mesh-1: #a7f3d0; --mesh-2: #99f6e4; --mesh-3: #bae6fd;
+      --accent: #065f46; --accent-rgb: 6, 95, 70; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(6, 78, 59, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #0d241d; --text-secondary: rgba(13, 36, 29, 0.64); --text-muted: rgba(13, 36, 29, 0.44);
+      --panel-solid: rgba(250, 255, 253, 0.96); --hole-bg: #e3f5ef; --danger: #dc2626;
+    }
+    [data-theme="sand"] {
+      --bg: #f7f4ee; --mesh-1: #e7dec8; --mesh-2: #fed7aa; --mesh-3: #e2e8f0;
+      --accent: #6b4423; --accent-rgb: 107, 68, 35; --accent-text: #ffffff;
+      --surface-1: rgba(255, 255, 255, 0.8); --surface-2: rgba(255, 255, 255, 0.95);
+      --hairline: rgba(107, 68, 35, 0.1); --hairline-strong: rgba(255, 255, 255, 0.96);
+      --text-primary: #261b12; --text-secondary: rgba(38, 27, 18, 0.64); --text-muted: rgba(38, 27, 18, 0.44);
+      --panel-solid: rgba(253, 251, 247, 0.96); --hole-bg: #efe9de; --danger: #dc2626;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -231,12 +310,12 @@
     .ed-title em { font-style: italic; color: var(--accent); }
 
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .theme-pills { display: flex; gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid var(--hairline); background: var(--surface-1); }
+    .theme-pills { display: flex; gap: 5px; padding: 5px 7px; border-radius: 999px; border: 1px solid var(--hairline); background: var(--surface-1); flex-wrap: wrap; max-width: 440px; }
     .theme-dot-btn {
-      width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.22);
+      width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid rgba(128, 128, 128, 0.35);
       cursor: none; transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .theme-dot-btn:hover { transform: scale(1.14); }
+    .theme-dot-btn:hover { transform: scale(1.15); }
     .theme-dot-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.35); }
 
     /* Bento 카드 시스템 */
@@ -286,7 +365,6 @@
     }
     .dd-trigger:hover, .atelier-dd.open .dd-trigger { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.1); }
 
-    /* 팝업 z-index는 커서(999)보다 낮게 유지 */
     .dd-menu {
       position: fixed; z-index: 400; min-width: 165px; max-width: calc(100vw - 24px);
       padding: 6px; border-radius: 14px;
@@ -423,12 +501,12 @@
 
     /* 5. 설정 */
     .settings-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
-    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
-    .theme-card { padding: 13px; border-radius: 14px; border: 1px solid var(--hairline); background: rgba(var(--accent-rgb), 0.035); text-align: left; color: var(--text-primary); font-family: inherit; cursor: none; transition: all 0.2s ease; display: flex; flex-direction: column; gap: 7px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(134px, 1fr)); gap: 9px; max-height: 390px; overflow-y: auto; padding-right: 4px; }
+    .theme-card { padding: 11px 12px; border-radius: 14px; border: 1px solid var(--hairline); background: rgba(var(--accent-rgb), 0.035); text-align: left; color: var(--text-primary); font-family: inherit; cursor: none; transition: all 0.2s ease; display: flex; flex-direction: column; gap: 6px; }
     .theme-card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .theme-card.active { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.14); }
-    .theme-swatches { display: flex; gap: 6px; }
-    .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .theme-swatches { display: flex; gap: 5px; }
+    .swatch-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.35); }
     .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--hairline); gap: 12px; flex-wrap: wrap; }
     .setting-row:last-child { border-bottom: none; }
     input[type="range"] { accent-color: var(--accent); cursor: pointer; }
@@ -468,18 +546,12 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ============================================================
-       모바일 / 태블릿 비율 & 배율 정밀 보정 (<= 960px)
-       ============================================================ */
+    /* 모바일 / 태블릿 비율 & 배율 정밀 보정 (<= 960px) */
     @media (max-width: 960px) {
       body, body * { cursor: auto !important; }
       .magnetic-cursor, .cursor-aura, #trailCanvas { display: none !important; }
-
-      /* iOS 입력 포커스 자동 줌 방지 (16px 기준) */
       .glass-input, .note-area { font-size: 16px; }
-
       .studio-shell { grid-template-columns: minmax(0, 1fr); }
-
       .studio-rail {
         position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 200;
         flex-direction: row; align-items: center;
@@ -489,44 +561,30 @@
       }
       .rail-brand, .rail-key, .rail-sound-row, .rail-bottom { display: none; }
       .rail-nav { flex-direction: row; margin-top: 0; width: 100%; justify-content: space-between; gap: 2px; }
-      .rail-item {
-        flex: 1; min-width: 0; padding: 7px 4px; justify-content: center;
-        font-size: 10.5px; border-radius: 11px;
-      }
+      .rail-item { flex: 1; min-width: 0; padding: 7px 4px; justify-content: center; font-size: 10.5px; border-radius: 11px; }
       .rail-item-left { flex-direction: column; gap: 3px; }
       .rail-item-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
       .rail-item.active::before { display: none; }
-
       .mobile-deep-btn { display: inline-flex; }
-
-      .studio-main {
-        padding: calc(18px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom));
-        gap: 18px;
-      }
-
+      .studio-main { padding: calc(18px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom)); gap: 18px; }
       .editorial-topbar { padding-bottom: 14px; gap: 12px; align-items: flex-start; }
       .topbar-right { width: 100%; justify-content: space-between; }
-      .theme-pills { padding: 4px 6px; gap: 5px; }
-      .theme-dot-btn { width: 18px; height: 18px; }
-
+      .theme-pills { padding: 4px 6px; gap: 4px; max-width: 100%; }
+      .theme-dot-btn { width: 15px; height: 15px; }
       .focus-bento, .study-grid, .analytics-grid, .settings-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .bento-card { padding: 18px; border-radius: 20px; }
-
       .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .kpi-tile { padding: 12px 10px; border-radius: 14px; text-align: center; }
       .kpi-tile strong { font-size: 20px; }
-
       .ring-box { width: 212px; height: 212px; margin-bottom: 18px; }
       .ring-box svg { width: 212px; height: 212px; }
       .ring-track, .ring-progress { cx: 106; cy: 106; r: 96; }
       .timer-time { font-size: 52px; }
-
       .subject-top { flex-wrap: wrap; }
       .subject-controls { width: 100%; justify-content: flex-end; padding-top: 4px; border-top: 1px dashed var(--hairline); }
       .inline-form .atelier-dd { flex: 1 1 130px; }
       .inline-form .btn-primary { width: 100%; }
       #addSubjectForm .btn-primary { width: auto; }
-
       .donut-wrap { justify-content: center; gap: 18px; }
       .donut-chart { width: 144px; height: 144px; }
       .donut-hole { width: 98px; height: 98px; }
@@ -583,7 +641,7 @@
           </svg>
           <div>
             <div class="brand-name">ATELIER</div>
-            <div class="brand-ver">STUDY · v1.2.0</div>
+            <div class="brand-ver">STUDY · v1.3.0</div>
           </div>
         </div>
 
@@ -649,20 +707,13 @@
     <main class="studio-main" id="studioMain">
       <header class="editorial-topbar">
         <div>
-          <div class="ed-kicker" id="todayDateMeta">ARCHIVE · EDITION 1.2</div>
+          <div class="ed-kicker" id="todayDateMeta">ARCHIVE · EDITION 1.3</div>
           <h1 class="ed-title">Where <em>Focus</em> Becomes Depth.</h1>
         </div>
         <div class="topbar-right">
           <button type="button" class="pill-btn" id="ddayBtn">D-DAY 설정</button>
           <button type="button" class="pill-btn active mobile-deep-btn" id="mobileDeepFocusBtn">딥 포커스</button>
-          <div class="theme-pills" aria-label="빠른 테마 전환">
-            <button type="button" class="theme-dot-btn active" data-theme-pick="silk" style="background:#3b4cca;" title="미드나잇 실크"></button>
-            <button type="button" class="theme-dot-btn" data-theme-pick="rose" style="background:#be185d;" title="로즈 쿼츠"></button>
-            <button type="button" class="theme-dot-btn" data-theme-pick="jade" style="background:#0f766e;" title="에메랄드 포레스트"></button>
-            <button type="button" class="theme-dot-btn" data-theme-pick="amber" style="background:#d97706;" title="앰버 라이브러리"></button>
-            <button type="button" class="theme-dot-btn" data-theme-pick="noir" style="background:#27272a;" title="모노크롬 누아르"></button>
-            <button type="button" class="theme-dot-btn" data-theme-pick="snow" style="background:#e2e8f0;" title="노르딕 스노우"></button>
-          </div>
+          <div class="theme-pills" id="quickThemePills" aria-label="빠른 테마 전환"></div>
         </div>
       </header>
 
@@ -888,33 +939,8 @@
       <section class="tab-view" id="view-settings">
         <div class="settings-grid">
           <div class="bento-card">
-            <div class="section-head"><span class="section-title">THEME & VISUAL STUDIO</span><span class="section-meta">6 PRESETS</span></div>
-            <div class="theme-grid" id="themeGallery">
-              <button type="button" class="theme-card active" data-theme-pick="silk">
-                <div class="theme-swatches"><span class="swatch-dot" style="background:#07080d;"></span><span class="swatch-dot" style="background:#3b4cca;"></span><span class="swatch-dot" style="background:#d8c3ff;"></span></div>
-                <strong style="font-size:13px;">미드나잇 실크</strong><span style="font-size:11px; color:var(--text-secondary);">코발트·바이올렛</span>
-              </button>
-              <button type="button" class="theme-card" data-theme-pick="rose">
-                <div class="theme-swatches"><span class="swatch-dot" style="background:#0e0609;"></span><span class="swatch-dot" style="background:#be185d;"></span><span class="swatch-dot" style="background:#ffd3b6;"></span></div>
-                <strong style="font-size:13px;">로즈 쿼츠</strong><span style="font-size:11px; color:var(--text-secondary);">노을·살구빛 잔광</span>
-              </button>
-              <button type="button" class="theme-card" data-theme-pick="jade">
-                <div class="theme-swatches"><span class="swatch-dot" style="background:#040c0a;"></span><span class="swatch-dot" style="background:#0f766e;"></span><span class="swatch-dot" style="background:#99f6e4;"></span></div>
-                <strong style="font-size:13px;">에메랄드 포레스트</strong><span style="font-size:11px; color:var(--text-secondary);">심해·민트 파동</span>
-              </button>
-              <button type="button" class="theme-card" data-theme-pick="amber">
-                <div class="theme-swatches"><span class="swatch-dot" style="background:#0f0a06;"></span><span class="swatch-dot" style="background:#d97706;"></span><span class="swatch-dot" style="background:#fde68a;"></span></div>
-                <strong style="font-size:13px;">앰버 라이브러리</strong><span style="font-size:11px; color:var(--text-secondary);">서재의 호박빛 조명</span>
-              </button>
-              <button type="button" class="theme-card" data-theme-pick="noir">
-                <div class="theme-swatches"><span class="swatch-dot" style="background:#030304;"></span><span class="swatch-dot" style="background:#3f3f46;"></span><span class="swatch-dot" style="background:#e4e4e7;"></span></div>
-                <strong style="font-size:13px;">모노크롬 누아르</strong><span style="font-size:11px; color:var(--text-secondary);">극한의 무채색 집중</span>
-              </button>
-              <button type="button" class="theme-card" data-theme-pick="snow">
-                <div class="theme-swatches"><span class="swatch-dot" style="background:#f3f4f7;"></span><span class="swatch-dot" style="background:#c7d2fe;"></span><span class="swatch-dot" style="background:#312e81;"></span></div>
-                <strong style="font-size:13px;">노르딕 스노우</strong><span style="font-size:11px; color:var(--text-secondary);">주간 라이트 글래스</span>
-              </button>
-            </div>
+            <div class="section-head"><span class="section-title">THEME & VISUAL STUDIO</span><span class="section-meta" id="themeCountMeta">20 PRESETS</span></div>
+            <div class="theme-grid" id="themeGallery"></div>
 
             <div class="setting-row" style="margin-top:14px;">
               <div><div style="font-size:14px; font-weight:500;">포인트 컬러 커스텀</div><div style="font-size:12px; color:var(--text-secondary);">강조 색상을 직접 고릅니다</div></div>
@@ -1022,7 +1048,59 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'atelier_study_v12_data';
+    const STORAGE_KEY = 'atelier_study_v13_data';
+
+    const THEMES = [
+      { id: 'silk', name: '미드나잇 실크', desc: '코발트·바이올렛', bg: '#07080d', m1: '#3b4cca', acc: '#d8c3ff' },
+      { id: 'rose', name: '로즈 쿼츠', desc: '노을·살구빛 잔광', bg: '#0e0609', m1: '#be185d', acc: '#ffd3b6' },
+      { id: 'jade', name: '에메랄드 포레스트', desc: '심해·민트 파동', bg: '#040c0a', m1: '#0f766e', acc: '#99f6e4' },
+      { id: 'amber', name: '앰버 라이브러리', desc: '서재의 호박빛 조명', bg: '#0f0a06', m1: '#d97706', acc: '#fde68a' },
+      { id: 'noir', name: '모노크롬 누아르', desc: '극한의 무채색 집중', bg: '#030304', m1: '#3f3f46', acc: '#e4e4e7' },
+      { id: 'snow', name: '노르딕 스노우', desc: '주간 라이트 글래스', bg: '#f3f4f7', m1: '#c7d2fe', acc: '#312e81' },
+      { id: 'abyss', name: '딥 어비스', desc: '심해 코발트·시안', bg: '#030812', m1: '#0369a1', acc: '#7dd3fc' },
+      { id: 'matcha', name: '교토 말차', desc: '차분한 그린·라임', bg: '#060b07', m1: '#3f6212', acc: '#bef264' },
+      { id: 'velvet', name: '로얄 벨벳', desc: '딥 퍼플·라일락', bg: '#0a0412', m1: '#6b21a8', acc: '#e9d5ff' },
+      { id: 'sakura', name: '사쿠라 미스트', desc: '연분홍·로즈 라이트', bg: '#fdf4f7', m1: '#fbcfe8', acc: '#9d174d' },
+      { id: 'espresso', name: '다크 에스프레소', desc: '로스팅 브라운·크림', bg: '#0c0806', m1: '#5c3a21', acc: '#edd5b8' },
+      { id: 'glacier', name: '글래시어 아이스', desc: '빙하 블루 라이트', bg: '#f1f8fb', m1: '#bae6fd', acc: '#075985' },
+      { id: 'terracotta', name: '테라코타 선셋', desc: '흙빛 오렌지·코랄', bg: '#100705', m1: '#c2410c', acc: '#fdba74' },
+      { id: 'lavender', name: '라벤더 트와일라잇', desc: '보랏빛 황혼 라이트', bg: '#f6f4fb', m1: '#ddd6fe', acc: '#5b21b6' },
+      { id: 'moss', name: '포레스트 모스', desc: '이끼 그린·올리브', bg: '#050b08', m1: '#166534', acc: '#86efac' },
+      { id: 'citrus', name: '시트러스 솔라', desc: '웜 골드·탠저린', bg: '#100b03', m1: '#ca8a04', acc: '#fef08a' },
+      { id: 'slate', name: '슬레이트 미스트', desc: '차분한 스틸·아이스', bg: '#080b10', m1: '#334155', acc: '#cbd5e1' },
+      { id: 'plum', name: '다크 플럼', desc: '자두빛 와인·로즈', bg: '#0d050a', m1: '#831843', acc: '#f9a8d4' },
+      { id: 'mint', name: '아이스 민트', desc: '상쾌한 민트 라이트', bg: '#f1fbf8', m1: '#a7f3d0', acc: '#065f46' },
+      { id: 'sand', name: '웜 샌드', desc: '베이지 리넨 라이트', bg: '#f7f4ee', m1: '#e7dec8', acc: '#6b4423' }
+    ];
+
+    (function buildThemeUI() {
+      const pillsWrap = document.getElementById('quickThemePills');
+      const gallery = document.getElementById('themeGallery');
+      THEMES.forEach((t, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `theme-dot-btn ${idx === 0 ? 'active' : ''}`;
+        dot.dataset.themePick = t.id;
+        dot.style.background = t.m1;
+        dot.title = t.name;
+        pillsWrap.appendChild(dot);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `theme-card ${idx === 0 ? 'active' : ''}`;
+        card.dataset.themePick = t.id;
+        card.innerHTML = `
+          <div class="theme-swatches">
+            <span class="swatch-dot" style="background:${t.bg};"></span>
+            <span class="swatch-dot" style="background:${t.m1};"></span>
+            <span class="swatch-dot" style="background:${t.acc};"></span>
+          </div>
+          <strong style="font-size:12.5px;">${t.name}</strong>
+          <span style="font-size:10.5px; color:var(--text-secondary);">${t.desc}</span>
+        `;
+        gallery.appendChild(card);
+      });
+    })();
 
     function getDateKey(offsetDays = 0) {
       const d = new Date();
@@ -1142,7 +1220,7 @@
       const manifest = { name: 'ATELIER STUDY', short_name: 'ATELIER', start_url: location.href.split('#')[0], display: 'standalone', background_color: '#07080d', theme_color: '#07080d', icons: [{ src: png, sizes: '512x512', type: 'image/png' }] };
       document.getElementById('pwaManifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const sw = `const C='atelier-v120';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(k=>k.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(k=>k.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
+        const sw = `const C='atelier-v130';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(k=>k.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(k=>k.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
         navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
       }
     })();
@@ -1210,6 +1288,7 @@
     function normalizeState(raw) {
       const clean = getCleanState();
       const m = { ...clean, ...(raw || {}) };
+      if (!THEMES.some((t) => t.id === m.theme)) m.theme = 'silk';
       m.pomoConfig = { ...clean.pomoConfig, ...(raw?.pomoConfig || {}) };
       m.dday = { ...clean.dday, ...(raw?.dday || {}) };
       m.history = { ...(raw?.history || {}) };
@@ -1218,7 +1297,7 @@
       return m;
     }
 
-    let state = normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('atelier_study_v11_data') || localStorage.getItem('atelier_study_v10_data') || localStorage.getItem('atelier_study_v6_data')));
+    let state = normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('atelier_study_v12_data') || localStorage.getItem('atelier_study_v11_data') || localStorage.getItem('atelier_study_v10_data') || localStorage.getItem('atelier_study_v6_data')));
     function syncHistoryToday() {
       const today = getDateKey(0);
       state.history[today] = { seconds: state.subjects.reduce((a, s) => a + (s.seconds || 0), 0), sessions: state.sessions || 0 };
@@ -1235,7 +1314,7 @@
     checkRolloverDate();
 
     const now = new Date();
-    document.getElementById('todayDateMeta').textContent = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')} · EDITION 1.2`;
+    document.getElementById('todayDateMeta').textContent = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')} · EDITION 1.3`;
 
     /* 탭 전환 + 스크롤 초기화 */
     function switchTabByName(name) {
@@ -1252,7 +1331,7 @@
     document.querySelectorAll('.rail-item').forEach((t) => t.addEventListener('click', () => switchTabByName(t.dataset.tab)));
 
     /* 테마 & 비주얼 */
-    const themeBgMap = { silk: '#07080d', rose: '#0e0609', jade: '#040c0a', amber: '#0f0a06', noir: '#030304', snow: '#f3f4f7' };
+    const themeBgMap = Object.fromEntries(THEMES.map((t) => [t.id, t.bg]));
     function hexToRgbStr(hex) {
       const c = hex.replace('#', '');
       return c.length === 6 ? `${parseInt(c.slice(0, 2), 16)}, ${parseInt(c.slice(2, 4), 16)}, ${parseInt(c.slice(4, 6), 16)}` : '216, 195, 255';
@@ -1360,7 +1439,7 @@
       const str = formatMMSS(remainingSec);
       document.getElementById('timerDisplay').textContent = str;
       document.getElementById('deepTimeDisplay').textContent = str;
-      document.title = timerInterval ? `(${str}) ATELIER STUDY` : 'ATELIER STUDY — v1.2.0';
+      document.title = timerInterval ? `(${str}) ATELIER STUDY` : 'ATELIER STUDY — v1.3.0';
       const ratio = pomoTotal > 0 ? Math.max(0, Math.min(1, remainingSec / pomoTotal)) : 0;
       const circ = window.innerWidth <= 960 ? 2 * Math.PI * 96 : 741;
       document.getElementById('ringProgress').style.strokeDasharray = circ;
