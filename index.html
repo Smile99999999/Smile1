@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ATELIER STUDY — v1.5.0</title>
+  <title>ATELIER STUDY — v1.6.0</title>
 
   <meta name="theme-color" content="#07080d" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -24,136 +24,135 @@
     :root {
       color-scheme: dark;
       --bg: #07080d;
-      --mesh-1: #3b4cca;
-      --mesh-2: #7c3aed;
-      --mesh-3: #1d4ed8;
+      --mesh-1: #4f6bff;
+      --mesh-2: #9333ea;
+      --mesh-3: #06b6d4;
       --accent: #d8c3ff;
       --accent-rgb: 216, 195, 255;
       --accent-text: #090a10;
-      --surface-1: rgba(255, 255, 255, 0.032);
-      --surface-2: rgba(255, 255, 255, 0.055);
-      --hairline: rgba(255, 255, 255, 0.09);
-      --hairline-strong: rgba(255, 255, 255, 0.18);
+      --surface-1: rgba(255, 255, 255, 0.036);
+      --surface-2: rgba(255, 255, 255, 0.064);
+      --hairline: rgba(255, 255, 255, 0.1);
+      --hairline-strong: rgba(255, 255, 255, 0.22);
       --text-primary: #f7f6f2;
-      --text-secondary: rgba(247, 246, 242, 0.56);
-      --text-muted: rgba(247, 246, 242, 0.36);
-      --panel-solid: rgba(13, 15, 24, 0.94);
+      --text-secondary: rgba(247, 246, 242, 0.58);
+      --text-muted: rgba(247, 246, 242, 0.38);
+      --panel-solid: rgba(14, 16, 26, 0.86);
       --hole-bg: #0b0d15;
       --danger: #ff8a8a;
-      --aurora-opacity: 0.5;
+      --aurora-opacity: 0.56;
+      --aurora-blur: 115px;
       --glass-blur: 28px;
-      --scroll-thumb: rgba(216, 195, 255, 0.24);
-      --scroll-thumb-hover: rgba(216, 195, 255, 0.44);
     }
 
     /* 다크 테마군 */
     [data-theme="rose"] {
-      --bg: #0e0609; --mesh-1: #be185d; --mesh-2: #ea580c; --mesh-3: #701a75;
-      --accent: #ffd3b6; --accent-rgb: 255, 211, 182; --panel-solid: rgba(22, 10, 15, 0.95);
+      --bg: #0e0609; --mesh-1: #ec4899; --mesh-2: #f97316; --mesh-3: #a855f7;
+      --accent: #ffd3b6; --accent-rgb: 255, 211, 182; --panel-solid: rgba(24, 11, 16, 0.88);
     }
     [data-theme="jade"] {
-      --bg: #040c0a; --mesh-1: #0f766e; --mesh-2: #2563eb; --mesh-3: #059669;
-      --accent: #99f6e4; --accent-rgb: 153, 246, 228; --panel-solid: rgba(8, 20, 17, 0.95);
+      --bg: #040c0a; --mesh-1: #14b8a6; --mesh-2: #3b82f6; --mesh-3: #10b981;
+      --accent: #99f6e4; --accent-rgb: 153, 246, 228; --panel-solid: rgba(9, 22, 19, 0.88);
     }
     [data-theme="amber"] {
-      --bg: #0f0a06; --mesh-1: #92400e; --mesh-2: #d97706; --mesh-3: #78350f;
-      --accent: #fde68a; --accent-rgb: 253, 230, 138; --panel-solid: rgba(24, 16, 9, 0.95);
+      --bg: #0f0a06; --mesh-1: #f59e0b; --mesh-2: #ea580c; --mesh-3: #eab308;
+      --accent: #fde68a; --accent-rgb: 253, 230, 138; --panel-solid: rgba(26, 17, 9, 0.88);
     }
     [data-theme="noir"] {
-      --bg: #030304; --mesh-1: #27272a; --mesh-2: #3f3f46; --mesh-3: #18181b;
-      --accent: #e4e4e7; --accent-rgb: 228, 228, 231; --panel-solid: rgba(14, 14, 17, 0.96);
+      --bg: #030304; --mesh-1: #52525b; --mesh-2: #71717a; --mesh-3: #3f3f46;
+      --accent: #e4e4e7; --accent-rgb: 228, 228, 231; --panel-solid: rgba(16, 16, 20, 0.9);
     }
     [data-theme="abyss"] {
-      --bg: #030812; --mesh-1: #0369a1; --mesh-2: #1d4ed8; --mesh-3: #0e7490;
-      --accent: #7dd3fc; --accent-rgb: 125, 211, 252; --panel-solid: rgba(7, 16, 30, 0.95); --hole-bg: #061122;
+      --bg: #030812; --mesh-1: #0ea5e9; --mesh-2: #3b82f6; --mesh-3: #06b6d4;
+      --accent: #7dd3fc; --accent-rgb: 125, 211, 252; --panel-solid: rgba(8, 18, 34, 0.88); --hole-bg: #061122;
     }
     [data-theme="matcha"] {
-      --bg: #060b07; --mesh-1: #3f6212; --mesh-2: #15803d; --mesh-3: #4d7c0f;
-      --accent: #bef264; --accent-rgb: 190, 242, 100; --panel-solid: rgba(12, 20, 13, 0.95); --hole-bg: #0a120b;
+      --bg: #060b07; --mesh-1: #65a30d; --mesh-2: #16a34a; --mesh-3: #84cc16;
+      --accent: #bef264; --accent-rgb: 190, 242, 100; --panel-solid: rgba(13, 22, 14, 0.88); --hole-bg: #0a120b;
     }
     [data-theme="velvet"] {
-      --bg: #0a0412; --mesh-1: #6b21a8; --mesh-2: #9d174d; --mesh-3: #4c1d95;
-      --accent: #e9d5ff; --accent-rgb: 233, 213, 255; --panel-solid: rgba(18, 9, 28, 0.95); --hole-bg: #11081c;
+      --bg: #0a0412; --mesh-1: #9333ea; --mesh-2: #db2777; --mesh-3: #6366f1;
+      --accent: #e9d5ff; --accent-rgb: 233, 213, 255; --panel-solid: rgba(20, 10, 31, 0.88); --hole-bg: #11081c;
     }
     [data-theme="espresso"] {
-      --bg: #0c0806; --mesh-1: #5c3a21; --mesh-2: #854d0e; --mesh-3: #3f2818;
-      --accent: #edd5b8; --accent-rgb: 237, 213, 184; --panel-solid: rgba(20, 14, 10, 0.95); --hole-bg: #130d09;
+      --bg: #0c0806; --mesh-1: #9a5b2f; --mesh-2: #ca8a04; --mesh-3: #78350f;
+      --accent: #edd5b8; --accent-rgb: 237, 213, 184; --panel-solid: rgba(22, 15, 11, 0.88); --hole-bg: #130d09;
     }
     [data-theme="terracotta"] {
-      --bg: #100705; --mesh-1: #c2410c; --mesh-2: #b91c1c; --mesh-3: #9a3412;
-      --accent: #fdba74; --accent-rgb: 253, 186, 116; --panel-solid: rgba(24, 12, 9, 0.95); --hole-bg: #180b08;
+      --bg: #100705; --mesh-1: #ea580c; --mesh-2: #ef4444; --mesh-3: #f97316;
+      --accent: #fdba74; --accent-rgb: 253, 186, 116; --panel-solid: rgba(26, 13, 10, 0.88); --hole-bg: #180b08;
     }
     [data-theme="moss"] {
-      --bg: #050b08; --mesh-1: #166534; --mesh-2: #3f6212; --mesh-3: #065f46;
-      --accent: #86efac; --accent-rgb: 134, 239, 172; --panel-solid: rgba(10, 19, 14, 0.95); --hole-bg: #08120c;
+      --bg: #050b08; --mesh-1: #22c55e; --mesh-2: #65a30d; --mesh-3: #10b981;
+      --accent: #86efac; --accent-rgb: 134, 239, 172; --panel-solid: rgba(11, 21, 15, 0.88); --hole-bg: #08120c;
     }
     [data-theme="citrus"] {
-      --bg: #100b03; --mesh-1: #ca8a04; --mesh-2: #ea580c; --mesh-3: #a16207;
-      --accent: #fef08a; --accent-rgb: 254, 240, 138; --panel-solid: rgba(24, 17, 6, 0.95); --hole-bg: #171005;
+      --bg: #100b03; --mesh-1: #eab308; --mesh-2: #f97316; --mesh-3: #facc15;
+      --accent: #fef08a; --accent-rgb: 254, 240, 138; --panel-solid: rgba(26, 18, 7, 0.88); --hole-bg: #171005;
     }
     [data-theme="slate"] {
-      --bg: #080b10; --mesh-1: #334155; --mesh-2: #475569; --mesh-3: #1e293b;
-      --accent: #cbd5e1; --accent-rgb: 203, 213, 225; --panel-solid: rgba(15, 20, 29, 0.95); --hole-bg: #0c1119;
+      --bg: #080b10; --mesh-1: #64748b; --mesh-2: #38bdf8; --mesh-3: #475569;
+      --accent: #cbd5e1; --accent-rgb: 203, 213, 225; --panel-solid: rgba(16, 22, 32, 0.88); --hole-bg: #0c1119;
     }
     [data-theme="plum"] {
-      --bg: #0d050a; --mesh-1: #831843; --mesh-2: #6b21a8; --mesh-3: #500724;
-      --accent: #f9a8d4; --accent-rgb: 249, 168, 212; --panel-solid: rgba(22, 9, 17, 0.95); --hole-bg: #150810;
+      --bg: #0d050a; --mesh-1: #db2777; --mesh-2: #9333ea; --mesh-3: #be185d;
+      --accent: #f9a8d4; --accent-rgb: 249, 168, 212; --panel-solid: rgba(24, 10, 19, 0.88); --hole-bg: #150810;
     }
 
     /* 라이트 테마군 */
     [data-theme="snow"] {
       color-scheme: light;
-      --bg: #f3f4f7; --mesh-1: #c7d2fe; --mesh-2: #fbcfe8; --mesh-3: #bae6fd;
+      --bg: #f3f4f7; --mesh-1: #a5b4fc; --mesh-2: #f9a8d4; --mesh-3: #7dd3fc;
       --accent: #312e81; --accent-rgb: 49, 46, 129; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --surface-1: rgba(255, 255, 255, 0.72); --surface-2: rgba(255, 255, 255, 0.9);
       --hairline: rgba(15, 23, 42, 0.085); --hairline-strong: rgba(255, 255, 255, 0.96);
       --text-primary: #111827; --text-secondary: rgba(17, 24, 39, 0.62); --text-muted: rgba(17, 24, 39, 0.42);
-      --panel-solid: rgba(255, 255, 255, 0.96); --hole-bg: #eceef4; --danger: #dc2626;
+      --panel-solid: rgba(255, 255, 255, 0.86); --hole-bg: #eceef4; --danger: #dc2626;
     }
     [data-theme="sakura"] {
       color-scheme: light;
-      --bg: #fdf4f7; --mesh-1: #fbcfe8; --mesh-2: #fed7aa; --mesh-3: #e9d5ff;
+      --bg: #fdf4f7; --mesh-1: #f9a8d4; --mesh-2: #fdba74; --mesh-3: #d8b4fe;
       --accent: #9d174d; --accent-rgb: 157, 23, 77; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --surface-1: rgba(255, 255, 255, 0.72); --surface-2: rgba(255, 255, 255, 0.9);
       --hairline: rgba(131, 24, 67, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
       --text-primary: #27121b; --text-secondary: rgba(39, 18, 27, 0.64); --text-muted: rgba(39, 18, 27, 0.44);
-      --panel-solid: rgba(255, 250, 252, 0.96); --hole-bg: #f8eaf0; --danger: #be123c;
+      --panel-solid: rgba(255, 250, 252, 0.86); --hole-bg: #f8eaf0; --danger: #be123c;
     }
     [data-theme="glacier"] {
       color-scheme: light;
-      --bg: #f1f8fb; --mesh-1: #bae6fd; --mesh-2: #a5f3fc; --mesh-3: #c7d2fe;
+      --bg: #f1f8fb; --mesh-1: #7dd3fc; --mesh-2: #67e8f9; --mesh-3: #a5b4fc;
       --accent: #075985; --accent-rgb: 7, 89, 133; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --surface-1: rgba(255, 255, 255, 0.72); --surface-2: rgba(255, 255, 255, 0.9);
       --hairline: rgba(12, 74, 110, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
       --text-primary: #0f2430; --text-secondary: rgba(15, 36, 48, 0.64); --text-muted: rgba(15, 36, 48, 0.44);
-      --panel-solid: rgba(250, 253, 255, 0.96); --hole-bg: #e4f1f7; --danger: #dc2626;
+      --panel-solid: rgba(250, 253, 255, 0.86); --hole-bg: #e4f1f7; --danger: #dc2626;
     }
     [data-theme="lavender"] {
       color-scheme: light;
-      --bg: #f6f4fb; --mesh-1: #ddd6fe; --mesh-2: #fbcfe8; --mesh-3: #c7d2fe;
+      --bg: #f6f4fb; --mesh-1: #c4b5fd; --mesh-2: #f9a8d4; --mesh-3: #a5b4fc;
       --accent: #5b21b6; --accent-rgb: 91, 33, 182; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --surface-1: rgba(255, 255, 255, 0.72); --surface-2: rgba(255, 255, 255, 0.9);
       --hairline: rgba(76, 29, 149, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
       --text-primary: #1e1530; --text-secondary: rgba(30, 21, 48, 0.64); --text-muted: rgba(30, 21, 48, 0.44);
-      --panel-solid: rgba(252, 250, 255, 0.96); --hole-bg: #ede9f7; --danger: #dc2626;
+      --panel-solid: rgba(252, 250, 255, 0.86); --hole-bg: #ede9f7; --danger: #dc2626;
     }
     [data-theme="mint"] {
       color-scheme: light;
-      --bg: #f1fbf8; --mesh-1: #a7f3d0; --mesh-2: #99f6e4; --mesh-3: #bae6fd;
+      --bg: #f1fbf8; --mesh-1: #6ee7b7; --mesh-2: #5eead4; --mesh-3: #7dd3fc;
       --accent: #065f46; --accent-rgb: 6, 95, 70; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.78); --surface-2: rgba(255, 255, 255, 0.94);
+      --surface-1: rgba(255, 255, 255, 0.72); --surface-2: rgba(255, 255, 255, 0.9);
       --hairline: rgba(6, 78, 59, 0.09); --hairline-strong: rgba(255, 255, 255, 0.96);
       --text-primary: #0d241d; --text-secondary: rgba(13, 36, 29, 0.64); --text-muted: rgba(13, 36, 29, 0.44);
-      --panel-solid: rgba(250, 255, 253, 0.96); --hole-bg: #e3f5ef; --danger: #dc2626;
+      --panel-solid: rgba(250, 255, 253, 0.86); --hole-bg: #e3f5ef; --danger: #dc2626;
     }
     [data-theme="sand"] {
       color-scheme: light;
-      --bg: #f7f4ee; --mesh-1: #e7dec8; --mesh-2: #fed7aa; --mesh-3: #e2e8f0;
+      --bg: #f7f4ee; --mesh-1: #d6c7a8; --mesh-2: #fdba74; --mesh-3: #cbd5e1;
       --accent: #6b4423; --accent-rgb: 107, 68, 35; --accent-text: #ffffff;
-      --surface-1: rgba(255, 255, 255, 0.8); --surface-2: rgba(255, 255, 255, 0.95);
+      --surface-1: rgba(255, 255, 255, 0.75); --surface-2: rgba(255, 255, 255, 0.92);
       --hairline: rgba(107, 68, 35, 0.1); --hairline-strong: rgba(255, 255, 255, 0.96);
       --text-primary: #261b12; --text-secondary: rgba(38, 27, 18, 0.64); --text-muted: rgba(38, 27, 18, 0.44);
-      --panel-solid: rgba(253, 251, 247, 0.96); --hole-bg: #efe9de; --danger: #dc2626;
+      --panel-solid: rgba(253, 251, 247, 0.86); --hole-bg: #efe9de; --danger: #dc2626;
     }
 
     *, *::before, *::after {
@@ -164,7 +163,6 @@
       scrollbar-color: rgba(var(--accent-rgb), 0.26) transparent;
     }
 
-    /* 전 영역 글래스 커스텀 스크롤바 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb {
@@ -248,8 +246,16 @@
     }
 
     /* 배경 오로라 & 그레인 */
-    .aurora-bg { position: fixed; inset: -20%; z-index: 0; filter: blur(120px); opacity: var(--aurora-opacity); pointer-events: none; transition: opacity 0.4s ease; }
-    .blob { position: absolute; border-radius: 50%; animation: floatBlob 22s infinite alternate ease-in-out; transition: background 1.2s ease; }
+    .aurora-bg {
+      position: fixed; inset: -25%; z-index: 0;
+      filter: blur(var(--aurora-blur)); opacity: var(--aurora-opacity);
+      pointer-events: none; transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+    .blob {
+      position: absolute; border-radius: 50%;
+      animation: floatBlob 22s infinite alternate ease-in-out;
+      transition: background 1.2s ease, width 0.5s ease, height 0.5s ease;
+    }
     .b1 { width: 55vw; height: 55vw; top: -12%; left: -8%; background: var(--mesh-1); }
     .b2 { width: 46vw; height: 46vw; bottom: -12%; right: -6%; background: var(--mesh-2); animation-delay: -7s; }
     .b3 { width: 38vw; height: 38vw; top: 38%; left: 42%; background: var(--mesh-3); animation-delay: -14s; }
@@ -592,7 +598,7 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* =================================================================
-       모바일 전용 UI 전면 개편 (<= 960px)
+       모바일 전용 스튜디오 UI v1.6.0 (<= 960px)
        ================================================================= */
     @media (max-width: 960px) {
       body, body * { cursor: auto !important; }
@@ -600,96 +606,148 @@
       .glass-input, .note-area { font-size: 16px; }
       .studio-shell { grid-template-columns: minmax(0, 1fr); }
 
-      /* 하단 플로팅 독 네비게이션 바 */
+      /* 모바일 오로라 빛깔 & 위치 재조정 */
+      .aurora-bg {
+        inset: 0;
+        filter: blur(68px);
+        opacity: calc(var(--aurora-opacity) * 1.15);
+      }
+      .b1 { width: 88vw; height: 88vw; top: -6%; left: -14%; }
+      .b2 { width: 84vw; height: 84vw; top: 36%; right: -18%; bottom: auto; }
+      .b3 { width: 78vw; height: 78vw; bottom: 8%; top: auto; left: -10%; }
+
+      /* 유리 표면 불투명도·하이라이트 밸런스 */
+      .bento-card {
+        padding: 16px;
+        border-radius: 20px;
+        background: rgba(18, 21, 34, 0.62);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-top-color: rgba(255, 255, 255, 0.26);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+      }
+      [data-theme="snow"] .bento-card,
+      [data-theme="sakura"] .bento-card,
+      [data-theme="glacier"] .bento-card,
+      [data-theme="lavender"] .bento-card,
+      [data-theme="mint"] .bento-card,
+      [data-theme="sand"] .bento-card {
+        background: rgba(255, 255, 255, 0.72);
+        border-top-color: rgba(255, 255, 255, 0.98);
+      }
+
+      /* 플로팅 글래스 하단 독 네비게이션 */
       .studio-rail {
-        position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 200;
-        flex-direction: row; align-items: center;
-        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-        border-right: none; border-top: 1px solid var(--hairline-strong);
+        position: fixed;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        top: auto;
+        left: 12px;
+        right: 12px;
+        height: auto;
+        z-index: 200;
+        flex-direction: row;
+        align-items: center;
+        padding: 6px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-top-color: rgba(255, 255, 255, 0.34);
         background: var(--panel-solid);
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(26px);
+        -webkit-backdrop-filter: blur(26px);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
       }
       .rail-brand, .rail-key, .rail-sound-row, .rail-bottom { display: none; }
-      .rail-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 0; width: 100%; }
+      .rail-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 0; width: 100%; }
       .rail-item {
         width: 100%; min-width: 0; padding: 7px 2px; justify-content: center;
-        font-size: 10.5px; border-radius: 12px; border: 1px solid transparent;
+        font-size: 10px; border-radius: 17px; border: 1px solid transparent;
       }
       .rail-item-left { flex-direction: column; gap: 3px; width: 100%; justify-content: center; }
-      .rail-item-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; text-align: center; }
+      .rail-item-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; text-align: center; letter-spacing: -0.02em; }
       .rail-item.active {
-        background: rgba(var(--accent-rgb), 0.16);
-        border-color: rgba(var(--accent-rgb), 0.45);
+        background: rgba(var(--accent-rgb), 0.22);
+        border-color: rgba(var(--accent-rgb), 0.5);
         color: var(--accent);
-        box-shadow: none;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
       }
       .rail-item.active::before { display: none; }
       .mobile-only-ctrl { display: inline-flex; }
 
-      /* 메인 캔버스 여백 & 간격 */
+      /* 메인 캔버스 여백 */
       .studio-main {
-        padding: calc(16px + env(safe-area-inset-top)) 15px calc(94px + env(safe-area-inset-bottom));
-        gap: 15px;
+        padding: calc(14px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+        gap: 12px;
       }
 
-      /* 2단 모바일 헤더 */
+      /* 간결한 2단 모바일 헤더 + 테마 퀵 스트립 */
       .editorial-topbar {
-        flex-direction: column; align-items: stretch; gap: 10px;
-        padding-bottom: 12px;
+        flex-direction: column; align-items: stretch; gap: 8px;
+        padding-bottom: 10px;
       }
-      .ed-kicker { margin-bottom: 4px; font-size: 10px; }
-      .ed-title { font-size: 27px; }
+      .ed-kicker { margin-bottom: 2px; font-size: 9.5px; letter-spacing: 0.18em; }
+      .ed-title { font-size: 25px; }
       .topbar-right {
         width: 100%; display: flex; align-items: center; justify-content: space-between;
-        gap: 8px; flex-wrap: wrap;
+        gap: 6px; flex-wrap: nowrap;
       }
-      .topbar-actions { gap: 5px; }
-      .topbar-actions .pill-btn { padding: 5px 9px; font-size: 11.5px; }
+      .topbar-actions { gap: 5px; flex-wrap: nowrap; }
+      .topbar-actions .pill-btn { padding: 5px 8px; font-size: 11px; }
       .theme-pills {
-        padding: 4px 8px; gap: 6px; flex-wrap: nowrap; flex-shrink: 0;
-        margin-left: auto;
+        padding: 4px 7px; gap: 5px; flex-wrap: nowrap; flex-shrink: 0;
+        background: var(--panel-solid); border-color: var(--hairline-strong);
       }
       .theme-dot-btn { width: 15px; height: 15px; flex-shrink: 0; }
 
       /* 카드 & 그리드 1열 스택 */
       .focus-bento, .study-grid, .analytics-grid, .settings-grid {
-        grid-template-columns: minmax(0, 1fr); gap: 15px;
+        grid-template-columns: minmax(0, 1fr); gap: 12px;
       }
       .focus-right-stack { display: contents; }
       .mobile-kpi-first { order: -1; }
-      .analytics-stack { gap: 15px; }
-      .bento-card { padding: 18px; border-radius: 20px; }
+      .analytics-stack { gap: 12px; }
+      .section-head { margin-bottom: 12px; padding-bottom: 9px; }
 
       /* KPI 3칸 컴팩트 타일 */
       .kpi-strip, .analytics-summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .kpi-tile { padding: 12px 8px; border-radius: 15px; text-align: center; }
-      .kpi-tile span { font-size: 10.5px; margin-bottom: 4px; }
-      .kpi-tile strong { font-size: 19px; }
+      .kpi-tile { padding: 10px 8px; border-radius: 15px; text-align: center; background: var(--panel-solid); }
+      .kpi-tile span { font-size: 10px; margin-bottom: 3px; }
+      .kpi-tile strong { font-size: 18px; }
 
       /* 타이머 스테이지 비율 최적화 */
-      .timer-stage { padding: 4px 0 2px; }
-      .pomo-modes { margin-bottom: 18px; gap: 5px; }
-      .pomo-modes .pill-btn { padding: 5px 10px; font-size: 11.5px; }
-      .ring-box { width: 204px; height: 204px; margin-bottom: 18px; }
-      .ring-box svg { width: 204px; height: 204px; }
-      .ring-track, .ring-progress { cx: 102; cy: 102; r: 92; stroke-width: 3.2; }
-      .timer-time { font-size: 48px; }
-      .timer-subject-tag { font-size: 11.5px; max-width: 152px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .timer-actions { width: 100%; justify-content: center; }
-      .timer-actions .btn-primary, .timer-actions .btn-ghost { flex: 1; max-width: 150px; padding: 10px 14px; }
+      .timer-stage { padding: 2px 0; }
+      .pomo-modes { margin-bottom: 14px; gap: 4px; }
+      .pomo-modes .pill-btn { padding: 5px 9px; font-size: 11px; }
+      .ring-box { width: 196px; height: 196px; margin-bottom: 14px; }
+      .ring-box svg { width: 196px; height: 196px; }
+      .ring-track, .ring-progress { cx: 98; cy: 98; r: 88; stroke-width: 3.2; }
+      .timer-time { font-size: 46px; }
+      .timer-subject-tag { margin-top: 5px; font-size: 11px; max-width: 144px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .timer-actions { width: 100%; justify-content: center; gap: 8px; }
+      .timer-actions .btn-primary, .timer-actions .btn-ghost { flex: 1; max-width: 146px; padding: 9px 12px; font-size: 12.5px; }
 
-      /* 과목 & 폼 줄바꿈 */
+      /* 과목 행 & 입력 폼 일관성 */
+      .subject-list { max-height: 190px; margin-bottom: 10px; gap: 7px; }
+      .subject-item { padding: 9px 11px; border-radius: 12px; gap: 5px; }
       .subject-top { flex-wrap: wrap; }
-      .subject-controls { width: 100%; justify-content: flex-end; padding-top: 6px; border-top: 1px dashed var(--hairline); }
-      .inline-form .atelier-dd { flex: 1 1 130px; }
-      .inline-form .btn-primary { width: 100%; }
+      .subject-controls { width: 100%; justify-content: space-between; padding-top: 5px; border-top: 1px dashed var(--hairline); }
+      .subject-controls .pill-btn { padding: 4px 8px; font-size: 11px; }
+      .reflection-log { max-height: 135px; }
+
+      .inline-form { gap: 7px; }
+      .glass-input, .dd-trigger, .swatch-trigger { min-height: 40px; padding: 8px 11px; border-radius: 11px; }
+      .inline-form .atelier-dd { flex: 1 1 120px; }
+      .inline-form .btn-primary { width: 100%; min-height: 40px; padding: 9px 14px; }
       #addSubjectForm .btn-primary, #addReflectionForm .pill-btn { width: auto; }
 
-      /* 도넛 & 주간 차트 */
-      .donut-wrap { justify-content: center; gap: 18px; }
-      .donut-chart { width: 144px; height: 144px; }
-      .donut-hole { width: 98px; height: 98px; }
-      .week-bars { gap: 4px; height: 156px; }
+      /* 암기·노트·통계 세로 비율 */
+      .flashcard-stage { height: 196px; margin: 10px 0; }
+      .fc-word { font-size: 18px; }
+      .note-area { min-height: 200px; padding: 13px; border-radius: 14px; }
+      .donut-wrap { justify-content: center; gap: 16px; }
+      .donut-chart { width: 138px; height: 138px; }
+      .donut-hole { width: 94px; height: 94px; }
+      .week-bars { gap: 4px; height: 148px; padding-top: 16px; }
     }
   </style>
 </head>
@@ -731,7 +789,7 @@
   </div>
 
   <div class="studio-shell">
-    <!-- 좌측 스튜디오 네비게이션 레일 (모바일: 하단 플로팅 독) -->
+    <!-- 좌측 스튜디오 네비게이션 레일 (모바일: 플로팅 독) -->
     <aside class="studio-rail">
       <div>
         <div class="rail-brand">
@@ -742,7 +800,7 @@
           </svg>
           <div>
             <div class="brand-name">ATELIER</div>
-            <div class="brand-ver">STUDY · v1.5.0</div>
+            <div class="brand-ver">STUDY · v1.6.0</div>
           </div>
         </div>
 
@@ -808,14 +866,12 @@
     <main class="studio-main" id="studioMain">
       <header class="editorial-topbar">
         <div>
-          <div class="ed-kicker" id="todayDateMeta">ARCHIVE · EDITION 1.5</div>
+          <div class="ed-kicker" id="todayDateMeta">ARCHIVE · EDITION 1.6</div>
           <h1 class="ed-title">Where <em>Focus</em> Becomes Depth.</h1>
         </div>
         <div class="topbar-right">
           <div class="topbar-actions">
             <button type="button" class="pill-btn" id="ddayBtn">D-DAY 설정</button>
-            <button type="button" class="pill-btn mobile-only-ctrl" id="mobileAmbientBtn">공간음</button>
-            <button type="button" class="pill-btn mobile-only-ctrl" id="mobileRainBtn">빗소리</button>
             <button type="button" class="pill-btn active mobile-only-ctrl" id="mobileDeepFocusBtn">딥 포커스</button>
           </div>
           <div class="theme-pills" id="quickThemePills" aria-label="대표 테마 전환"></div>
@@ -1102,7 +1158,7 @@
 
             <div class="setting-row">
               <div><div style="font-size:14px; font-weight:500;">오로라 배경 강도</div><div style="font-size:12px; color:var(--text-secondary);">배경 빛 번짐 진하기 조절</div></div>
-              <input type="range" id="auroraRange" min="0" max="100" value="50" style="width:130px;" />
+              <input type="range" id="auroraRange" min="0" max="100" value="56" style="width:130px;" />
             </div>
 
             <div class="setting-row">
@@ -1207,29 +1263,29 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'atelier_study_v15_data';
+    const STORAGE_KEY = 'atelier_study_v16_data';
 
     const THEMES = [
-      { id: 'silk', name: '미드나잇 실크', desc: '코발트·바이올렛', bg: '#07080d', m1: '#3b4cca', acc: '#d8c3ff', quick: true },
-      { id: 'rose', name: '로즈 쿼츠', desc: '노을·살구빛 잔광', bg: '#0e0609', m1: '#be185d', acc: '#ffd3b6', quick: true },
-      { id: 'jade', name: '에메랄드 포레스트', desc: '심해·민트 파동', bg: '#040c0a', m1: '#0f766e', acc: '#99f6e4', quick: true },
-      { id: 'amber', name: '앰버 라이브러리', desc: '서재의 호박빛 조명', bg: '#0f0a06', m1: '#d97706', acc: '#fde68a', quick: true },
-      { id: 'noir', name: '모노크롬 누아르', desc: '극한의 무채색 집중', bg: '#030304', m1: '#3f3f46', acc: '#e4e4e7', quick: true },
-      { id: 'snow', name: '노르딕 스노우', desc: '주간 라이트 글래스', bg: '#f3f4f7', m1: '#c7d2fe', acc: '#312e81', quick: true },
-      { id: 'abyss', name: '딥 어비스', desc: '심해 코발트·시안', bg: '#030812', m1: '#0369a1', acc: '#7dd3fc' },
-      { id: 'matcha', name: '교토 말차', desc: '차분한 그린·라임', bg: '#060b07', m1: '#3f6212', acc: '#bef264' },
-      { id: 'velvet', name: '로얄 벨벳', desc: '딥 퍼플·라일락', bg: '#0a0412', m1: '#6b21a8', acc: '#e9d5ff' },
-      { id: 'sakura', name: '사쿠라 미스트', desc: '연분홍·로즈 라이트', bg: '#fdf4f7', m1: '#fbcfe8', acc: '#9d174d' },
-      { id: 'espresso', name: '다크 에스프레소', desc: '로스팅 브라운·크림', bg: '#0c0806', m1: '#5c3a21', acc: '#edd5b8' },
-      { id: 'glacier', name: '글래시어 아이스', desc: '빙하 블루 라이트', bg: '#f1f8fb', m1: '#bae6fd', acc: '#075985' },
-      { id: 'terracotta', name: '테라코타 선셋', desc: '흙빛 오렌지·코랄', bg: '#100705', m1: '#c2410c', acc: '#fdba74' },
-      { id: 'lavender', name: '라벤더 트와일라잇', desc: '보랏빛 황혼 라이트', bg: '#f6f4fb', m1: '#ddd6fe', acc: '#5b21b6' },
-      { id: 'moss', name: '포레스트 모스', desc: '이끼 그린·올리브', bg: '#050b08', m1: '#166534', acc: '#86efac' },
-      { id: 'citrus', name: '시트러스 솔라', desc: '웜 골드·탠저린', bg: '#100b03', m1: '#ca8a04', acc: '#fef08a' },
-      { id: 'slate', name: '슬레이트 미스트', desc: '차분한 스틸·아이스', bg: '#080b10', m1: '#334155', acc: '#cbd5e1' },
-      { id: 'plum', name: '다크 플럼', desc: '자두빛 와인·로즈', bg: '#0d050a', m1: '#831843', acc: '#f9a8d4' },
-      { id: 'mint', name: '아이스 민트', desc: '상쾌한 민트 라이트', bg: '#f1fbf8', m1: '#a7f3d0', acc: '#065f46' },
-      { id: 'sand', name: '웜 샌드', desc: '베이지 리넨 라이트', bg: '#f7f4ee', m1: '#e7dec8', acc: '#6b4423' }
+      { id: 'silk', name: '미드나잇 실크', desc: '코발트·바이올렛', bg: '#07080d', m1: '#4f6bff', acc: '#d8c3ff', quick: true },
+      { id: 'rose', name: '로즈 쿼츠', desc: '노을·살구빛 잔광', bg: '#0e0609', m1: '#ec4899', acc: '#ffd3b6', quick: true },
+      { id: 'jade', name: '에메랄드 포레스트', desc: '심해·민트 파동', bg: '#040c0a', m1: '#14b8a6', acc: '#99f6e4', quick: true },
+      { id: 'amber', name: '앰버 라이브러리', desc: '서재의 호박빛 조명', bg: '#0f0a06', m1: '#f59e0b', acc: '#fde68a', quick: true },
+      { id: 'noir', name: '모노크롬 누아르', desc: '극한의 무채색 집중', bg: '#030304', m1: '#52525b', acc: '#e4e4e7', quick: true },
+      { id: 'snow', name: '노르딕 스노우', desc: '주간 라이트 글래스', bg: '#f3f4f7', m1: '#a5b4fc', acc: '#312e81', quick: true },
+      { id: 'abyss', name: '딥 어비스', desc: '심해 코발트·시안', bg: '#030812', m1: '#0ea5e9', acc: '#7dd3fc' },
+      { id: 'matcha', name: '교토 말차', desc: '차분한 그린·라임', bg: '#060b07', m1: '#65a30d', acc: '#bef264' },
+      { id: 'velvet', name: '로얄 벨벳', desc: '딥 퍼플·라일락', bg: '#0a0412', m1: '#9333ea', acc: '#e9d5ff' },
+      { id: 'sakura', name: '사쿠라 미스트', desc: '연분홍·로즈 라이트', bg: '#fdf4f7', m1: '#f9a8d4', acc: '#9d174d' },
+      { id: 'espresso', name: '다크 에스프레소', desc: '로스팅 브라운·크림', bg: '#0c0806', m1: '#9a5b2f', acc: '#edd5b8' },
+      { id: 'glacier', name: '글래시어 아이스', desc: '빙하 블루 라이트', bg: '#f1f8fb', m1: '#7dd3fc', acc: '#075985' },
+      { id: 'terracotta', name: '테라코타 선셋', desc: '흙빛 오렌지·코랄', bg: '#100705', m1: '#ea580c', acc: '#fdba74' },
+      { id: 'lavender', name: '라벤더 트와일라잇', desc: '보랏빛 황혼 라이트', bg: '#f6f4fb', m1: '#c4b5fd', acc: '#5b21b6' },
+      { id: 'moss', name: '포레스트 모스', desc: '이끼 그린·올리브', bg: '#050b08', m1: '#22c55e', acc: '#86efac' },
+      { id: 'citrus', name: '시트러스 솔라', desc: '웜 골드·탠저린', bg: '#100b03', m1: '#eab308', acc: '#fef08a' },
+      { id: 'slate', name: '슬레이트 미스트', desc: '차분한 스틸·아이스', bg: '#080b10', m1: '#64748b', acc: '#cbd5e1' },
+      { id: 'plum', name: '다크 플럼', desc: '자두빛 와인·로즈', bg: '#0d050a', m1: '#db2777', acc: '#f9a8d4' },
+      { id: 'mint', name: '아이스 민트', desc: '상쾌한 민트 라이트', bg: '#f1fbf8', m1: '#6ee7b7', acc: '#065f46' },
+      { id: 'sand', name: '웜 샌드', desc: '베이지 리넨 라이트', bg: '#f7f4ee', m1: '#d6c7a8', acc: '#6b4423' }
     ];
 
     (function buildThemeUI() {
@@ -1381,7 +1437,7 @@
       const manifest = { name: 'ATELIER STUDY', short_name: 'ATELIER', start_url: location.href.split('#')[0], display: 'standalone', background_color: '#07080d', theme_color: '#07080d', icons: [{ src: png, sizes: '512x512', type: 'image/png' }] };
       document.getElementById('pwaManifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const sw = `const C='atelier-v150';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(k=>k.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(k=>k.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
+        const sw = `const C='atelier-v160';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(k=>k.addAll(['./']).catch(()=>{})));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(k=>k.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
         navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {});
       }
     })();
@@ -1407,7 +1463,7 @@
     const getCleanState = () => {
       const today = getDateKey(0);
       return {
-        lastActiveDate: today, theme: 'silk', customAccent: '', auroraOpacity: 50, glassBlur: 28,
+        lastActiveDate: today, theme: 'silk', customAccent: '', auroraOpacity: 56, glassBlur: 28,
         masterVolume: 50, ambientVolume: 70, rainVolume: 70,
         trailEnabled: !isTouchDevice, reducedMotion: !!systemPrefersReduced,
         pomoConfig: { focus: 25, short: 5, long: 15 },
@@ -1482,9 +1538,9 @@
 
     let state = normalizeState(JSON.parse(
       localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem('atelier_study_v15_data') ||
       localStorage.getItem('atelier_study_v14_data') ||
-      localStorage.getItem('atelier_study_v13_data') ||
-      localStorage.getItem('atelier_study_v12_data')
+      localStorage.getItem('atelier_study_v13_data')
     ));
 
     function buildTodayHistoryEntry() {
@@ -1522,7 +1578,7 @@
     checkRolloverDate();
 
     const now = new Date();
-    document.getElementById('todayDateMeta').textContent = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')} · EDITION 1.5`;
+    document.getElementById('todayDateMeta').textContent = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')} · EDITION 1.6`;
 
     /* 탭 전환 */
     let selectedAnalyticsDate = getDateKey(0);
@@ -1563,9 +1619,9 @@
       document.getElementById('accentChip').style.background = accHex;
       document.getElementById('accentHexLabel').textContent = accHex.toUpperCase();
 
-      document.documentElement.style.setProperty('--aurora-opacity', (state.auroraOpacity ?? 50) / 100);
+      document.documentElement.style.setProperty('--aurora-opacity', (state.auroraOpacity ?? 56) / 100);
       document.documentElement.style.setProperty('--glass-blur', `${state.glassBlur ?? 28}px`);
-      document.getElementById('auroraRange').value = state.auroraOpacity ?? 50;
+      document.getElementById('auroraRange').value = state.auroraOpacity ?? 56;
       document.getElementById('blurRange').value = state.glassBlur ?? 28;
       document.getElementById('volumeRange').value = state.masterVolume ?? 50;
       document.getElementById('ambientVolRange').value = state.ambientVolume ?? 70;
@@ -1661,10 +1717,10 @@
       const str = isSw && displaySec >= 3600 ? formatHHMMSS(displaySec) : formatMMSS(displaySec);
       document.getElementById('timerDisplay').textContent = str;
       document.getElementById('deepTimeDisplay').textContent = str;
-      document.title = timerInterval ? `(${str}) ATELIER STUDY` : 'ATELIER STUDY — v1.5.0';
+      document.title = timerInterval ? `(${str}) ATELIER STUDY` : 'ATELIER STUDY — v1.6.0';
 
       const isMob = window.innerWidth <= 960;
-      const circ = isMob ? 2 * Math.PI * 92 : 741;
+      const circ = isMob ? 2 * Math.PI * 88 : 741;
       let ratio = 0;
       if (isSw) {
         ratio = ((displaySec % 3600) / 3600);
@@ -1928,9 +1984,11 @@
               </div>
               <div class="subject-controls">
                 <span class="sub-time">${formatHHMMSS(sub.seconds || 0)}</span>
-                <button type="button" class="pill-btn ${isSel ? 'active' : ''}" data-act="sel">${isRun ? '측정중' : (isSel ? '선택됨' : '선택')}</button>
-                <button type="button" class="pill-btn" data-act="edit">목표</button>
-                <button type="button" class="pill-btn" data-act="del" style="color:var(--danger);"><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="pill-btn ${isSel ? 'active' : ''}" data-act="sel">${isRun ? '측정중' : (isSel ? '선택됨' : '선택')}</button>
+                  <button type="button" class="pill-btn" data-act="edit">목표</button>
+                  <button type="button" class="pill-btn" data-act="del" style="color:var(--danger);"><svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                </div>
               </div>
             </div>
             ${goalSec > 0 ? `<div class="goal-mini-bar"><div class="goal-mini-fill" style="width:${pct}%; background:${sub.color};"></div></div>` : ''}
@@ -2145,7 +2203,7 @@
       if (!ok) return; state.notes = state.notes.filter((n) => n.id !== cur.id); state.activeNoteId = state.notes[0].id; saveState(); renderNotes();
     };
 
-    /* 통계 (일자 클릭 시 과목별 히스토리 조회) */
+    /* 통계 */
     function renderAnalytics() {
       const todayKey = getDateKey(0);
       const keys = [-6, -5, -4, -3, -2, -1, 0].map((o) => getDateKey(o));
@@ -2228,7 +2286,7 @@
 
     document.getElementById('exportDataBtn').onclick = () => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-      a.download = `atelier-study-v150-${getDateKey(0)}.json`; a.click();
+      a.download = `atelier-study-v160-${getDateKey(0)}.json`; a.click();
     };
     document.getElementById('importDataInput').onchange = (e) => {
       const file = e.target.files[0]; if (!file) return;
@@ -2277,8 +2335,8 @@
       if (rainGain && audioCtx) rainGain.gain.setTargetAtTime(0.07 * m * r, audioCtx.currentTime, 0.2);
     }
     function syncSoundButtons() {
-      ['ambientBtn', 'hudAmbientBtn', 'mobileAmbientBtn'].forEach((id) => document.getElementById(id)?.classList.toggle('active', isAmbientOn));
-      ['rainBtn', 'hudRainBtn', 'mobileRainBtn'].forEach((id) => document.getElementById(id)?.classList.toggle('active', isRainOn));
+      ['ambientBtn', 'hudAmbientBtn'].forEach((id) => document.getElementById(id)?.classList.toggle('active', isAmbientOn));
+      ['rainBtn', 'hudRainBtn'].forEach((id) => document.getElementById(id)?.classList.toggle('active', isRainOn));
     }
     function toggleAmbient() {
       const c = getAudioCtx();
@@ -2304,10 +2362,10 @@
       }
       syncSoundButtons();
     }
-    ['ambientBtn', 'hudAmbientBtn', 'mobileAmbientBtn'].forEach((id) => { document.getElementById(id).onclick = toggleAmbient; });
-    ['rainBtn', 'hudRainBtn', 'mobileRainBtn'].forEach((id) => { document.getElementById(id).onclick = toggleRain; });
+    ['ambientBtn', 'hudAmbientBtn'].forEach((id) => { document.getElementById(id).onclick = toggleAmbient; });
+    ['rainBtn', 'hudRainBtn'].forEach((id) => { document.getElementById(id).onclick = toggleRain; });
 
-    /* 키보드 단축키 (Space / Esc / 숫자 1·2·3 플래시카드 채점) */
+    /* 키보드 단축키 */
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
