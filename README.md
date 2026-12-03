@@ -1,5 +1,5 @@
 # ATELIER STUDY
-Atelier Study 라는 앱을 개발합니다
+Atelier Study 라는 앱을 AI를 활용해 개발합니다
 
 
 브라우저로 링크를 타고 들어가면 웹 앱으로 사용할 수 있고,
